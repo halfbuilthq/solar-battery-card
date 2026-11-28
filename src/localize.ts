@@ -1,10 +1,15 @@
 const EN = {
+  "editor.field.battery_color_by_soc_fill": "Colour battery fill",
+  "editor.field.battery_color_by_soc_percentage": "Colour charge percentage",
+  "editor.helper.battery_color_by_soc_fill": "Apply charge-level colours to the battery fill when Colour by charge level is enabled. Default: on.",
+  "editor.helper.battery_color_by_soc_percentage": "Apply charge-level colours to the percentage when Colour by charge level is enabled. Turn off to keep its default text colour. Default: on.",
+
   "editor.field.show_card_shadow": "Show card shadow",
   "editor.field.battery_color_by_soc": "Colour by charge level",
   "editor.field.battery_soc_warning": "Yellow below",
   "editor.field.battery_soc_critical": "Red below",
   "editor.helper.show_card_shadow": "Turn off to remove the outer card shadow. Default: on.",
-  "editor.helper.battery_color_by_soc": "Colour the battery fill and percentage green, yellow or red. Charging status stays separate. Default: off.",
+  "editor.helper.battery_color_by_soc": "Enable green, yellow or red charge colours for the selected battery elements. Charging status stays separate. Default: off.",
   "editor.helper.battery_soc_warning": "Yellow below this percentage; green at or above it. Default: 20%.",
   "editor.helper.battery_soc_critical": "Red below this percentage. Must be lower than the yellow threshold. Default: 10%.",
   "editor.error.soc_thresholds": "Charge thresholds must be finite percentages from 0 to 100, with red below yellow.",
@@ -141,12 +146,17 @@ const EN = {
 export type TranslationKey = keyof typeof EN;
 
 const DE: Record<TranslationKey, string> = {
+  "editor.field.battery_color_by_soc_fill": "Batteriefüllung einfärben",
+  "editor.field.battery_color_by_soc_percentage": "Ladeprozentwert einfärben",
+  "editor.helper.battery_color_by_soc_fill": "Ladezustandsfarben auf die Batteriefüllung anwenden, wenn Farbe nach Ladezustand aktiviert ist. Standard: ein.",
+  "editor.helper.battery_color_by_soc_percentage": "Ladezustandsfarben auf den Prozentwert anwenden, wenn Farbe nach Ladezustand aktiviert ist. Ausschalten für die normale Textfarbe. Standard: ein.",
+
   "editor.field.show_card_shadow": "Kartenschatten anzeigen",
   "editor.field.battery_color_by_soc": "Farbe nach Ladezustand",
   "editor.field.battery_soc_warning": "Gelb unter",
   "editor.field.battery_soc_critical": "Rot unter",
   "editor.helper.show_card_shadow": "Ausschalten, um den äußeren Kartenschatten zu entfernen. Standard: ein.",
-  "editor.helper.battery_color_by_soc": "Batteriefüllung und Prozentwert grün, gelb oder rot färben. Der Ladestatus bleibt separat. Standard: aus.",
+  "editor.helper.battery_color_by_soc": "Grüne, gelbe oder rote Ladezustandsfarben für die ausgewählten Batterieelemente aktivieren. Der Ladestatus bleibt separat. Standard: aus.",
   "editor.helper.battery_soc_warning": "Unter diesem Prozentwert gelb, ab diesem Wert grün. Standard: 20%.",
   "editor.helper.battery_soc_critical": "Unter diesem Prozentwert rot. Muss unter der gelben Grenze liegen. Standard: 10%.",
   "editor.error.soc_thresholds": "Ladegrenzen müssen endliche Prozentwerte von 0 bis 100 sein; die rote Grenze muss unter der gelben liegen.",

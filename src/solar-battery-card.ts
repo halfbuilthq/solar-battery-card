@@ -541,12 +541,9 @@ export class SolarBatteryCard extends LitElement {
             </div>` : nothing}
           </header>
 
-          ${showBattery ? html`<section class="battery-hero" data-charge-level=${config.battery_color_by_soc ? batteryChargeLevel(rawSoc, config.battery_soc_warning, config.battery_soc_critical) ?? "unknown" : "off"} aria-label=${localize("battery.aria_status", locale)}>
+          ${showBattery ? html`<section class="battery-hero" data-color-fill=${config.battery_color_by_soc_fill !== false} data-color-percentage=${config.battery_color_by_soc_percentage !== false} data-charge-level=${config.battery_color_by_soc ? batteryChargeLevel(rawSoc, config.battery_soc_warning, config.battery_soc_critical) ?? "unknown" : "off"} aria-label=${localize("battery.aria_status", locale)}>
             <div>
               <div class="percentage">${Math.round(stateOfCharge)}<span>%</span></div>
-              <strong class="forecast" title=${forecastDescription}>
-                ${forecastLabel}
-              </strong>
             </div>
             <div
               class="battery-graphic"
@@ -560,6 +557,9 @@ export class SolarBatteryCard extends LitElement {
               </div>
               <div class="battery-cap"></div>
             </div>
+            <strong class="forecast" title=${forecastDescription}>
+              ${forecastLabel}
+            </strong>
             <div class="charge-line">
               <span>
                 ${status === "charging"

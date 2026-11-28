@@ -20,10 +20,17 @@ charge readings use a neutral colour.
 
 ```yaml
 battery_color_by_soc: true
+battery_color_by_soc_fill: true
+battery_color_by_soc_percentage: false  # keep the percentage in its normal text colour
 battery_soc_warning: 20   # green at 20% and above; yellow below 20%
 battery_soc_critical: 10  # red below 10%; yellow at exactly 10%
 show_card_shadow: false
 ```
+
+**Colour battery fill** and **Colour charge percentage** are separate visual
+editor toggles. Both default to on, preserving v0.5.0 behaviour. The master
+**Colour by charge level** switch must also be on; switching it off restores
+both default colours. The status caption keeps its usual colour.
 
 Thresholds must be percentages from 0 to 100, with red below yellow. Clearing a
 threshold restores its default. **Show card shadow** is available in the visual

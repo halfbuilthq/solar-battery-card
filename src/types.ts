@@ -34,6 +34,8 @@ export interface SolarBatteryCardConfig {
   show_battery?: boolean;
   show_card_shadow?: boolean;
   battery_color_by_soc?: boolean;
+  battery_color_by_soc_fill?: boolean;
+  battery_color_by_soc_percentage?: boolean;
   battery_soc_warning?: number;
   battery_soc_critical?: number;
   battery_soc?: string;

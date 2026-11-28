@@ -14,7 +14,15 @@ const server = createServer((request, response) => {
         --secondary-text-color: #aaa; --ha-card-background: #1c1c1c; --divider-color: #343434;
         --success-color: #4caf50; --warning-color: #ffb300; --info-color: #2196f3; }
       body { margin: 16px; } solar-battery-card { display: block; margin: auto; }
-    </style><script type="module" src="/card.js"></script></head>
+    </style><script>
+      // Model HA's shadow-root host styles; an unregistered ha-card misses this boundary.
+      customElements.define("ha-card", class extends HTMLElement {
+        constructor() {
+          super();
+          this.attachShadow({ mode: "open" }).innerHTML = '<style>:host { display: block; box-shadow: var(--ha-card-box-shadow, none); border: 1px solid var(--divider-color, #e0e0e0); } :host([raised]) { box-shadow: var(--ha-card-box-shadow, 0 2px 4px #0006); }</style><slot></slot>';
+        }
+      });
+    </script><script type="module" src="/card.js"></script></head>
     <body><solar-battery-card></solar-battery-card></body></html>`);
 });
 await new Promise((ready) => server.listen(0, "127.0.0.1", ready));
@@ -189,8 +197,84 @@ try {
   });
   assert.equal(await page.locator("solar-battery-card .battery-hero").getAttribute("data-charge-level"), "off");
   assert.notEqual(await page.locator("solar-battery-card ha-card").evaluate(el => getComputedStyle(el).boxShadow), "none");
+  let appearanceCases = 0;
+  for (const language of ["en-AU", "de-DE"]) {
+    for (const width of [280, 320, 360, 390, 430, 506, 768]) {
+      await configure({ language, width, battery: "reserve" });
+      const baseline = await page.locator("solar-battery-card").evaluate(card => {
+        const root = card.shadowRoot;
+        return { fill: getComputedStyle(root.querySelector(".battery-fill")).backgroundColor,
+          percentage: getComputedStyle(root.querySelector(".percentage")).color,
+          caption: getComputedStyle(root.querySelector(".forecast")).color };
+      });
+      for (const master of [false, true]) for (const fill of [false, true]) for (const percentage of [false, true]) {
+        const result = await page.locator("solar-battery-card").evaluate(async (card, options) => {
+          card.setConfig({ ...card._config, battery_color_by_soc: options.master,
+            battery_color_by_soc_fill: options.fill, battery_color_by_soc_percentage: options.percentage });
+          card.hass = { ...card.hass, states: { ...card.hass.states,
+            "sensor.soc": { ...card.hass.states["sensor.soc"], state: "5" } } };
+          await card.updateComplete;
+          const root = card.shadowRoot, caption = root.querySelector(".forecast");
+          const walker = document.createTreeWalker(caption, NodeFilter.SHOW_TEXT);
+          const broken = [];
+          while (walker.nextNode()) {
+            const node = walker.currentNode;
+            for (const match of node.textContent.matchAll(/[^\s/]+/g)) {
+              const range = document.createRange(); range.setStart(node, match.index);
+              range.setEnd(node, match.index + match[0].length);
+              if (range.getClientRects().length > 1) broken.push(match[0]);
+            }
+          }
+          const haBox = root.querySelector("ha-card").getBoundingClientRect();
+          return { fill: getComputedStyle(root.querySelector(".battery-fill")).backgroundColor,
+            percentage: getComputedStyle(root.querySelector(".percentage")).color,
+            caption: getComputedStyle(caption).color, broken,
+            overflow: caption.scrollWidth > caption.clientWidth + 1 || caption.getBoundingClientRect().right > haBox.right,
+            percentText: root.querySelector(".percentage").textContent.trim() };
+        }, { master, fill, percentage });
+        assert.equal(result.fill === baseline.fill, !(master && fill), "Fill opt-out and master switch");
+        assert.equal(result.percentage === baseline.percentage, !(master && percentage), "Percentage opt-out and master switch");
+        assert.equal(result.caption, baseline.caption, "Caption colour stays independent");
+        assert.equal(result.percentText, "5%", "Numeric SOC stays visible");
+        assert.deepEqual(result.broken, [], "Reserve caption words must stay intact");
+        assert.equal(result.overflow, false, "Caption must fit the card");
+        appearanceCases++;
+      }
+      if (screenshotDirectory && width === 390 && language === "de-DE") {
+        await page.locator("solar-battery-card").evaluate(async card => {
+          card.setConfig({ ...card._config, battery_color_by_soc_percentage: false });
+          await card.updateComplete;
+        });
+        await page.waitForTimeout(350);
+        await page.locator("solar-battery-card").screenshot({ path: resolve(screenshotDirectory, "fill-only-german-390.png") });
+      }
+    }
+  }
+  // Themes can add an important host shadow in the HA element's own shadow root.
+  // Verify the theme variable is suppressed as well as the outer box-shadow rule.
+  for (const themeShadow of ["rgba(0, 0, 0, 0.4) 0px 12px 24px 0px", "none"]) {
+    for (const raised of [false, true]) {
+      for (const show of [true, false, true]) {
+        const result = await page.locator("solar-battery-card").evaluate(async (card, options) => {
+          card.style.setProperty("--ha-card-box-shadow", options.themeShadow);
+          card.setConfig({ ...card._config, show_card_shadow: options.show });
+          await card.updateComplete;
+          const haCard = card.shadowRoot.querySelector("ha-card");
+          haCard.toggleAttribute("raised", options.raised);
+          if (!haCard.shadowRoot.querySelector("#theme")) {
+            const style = document.createElement("style"); style.id = "theme";
+            style.textContent = ":host { box-shadow: var(--ha-card-box-shadow, none) !important; }";
+            haCard.shadowRoot.append(style);
+          }
+          return { shadow: getComputedStyle(haCard).boxShadow, border: getComputedStyle(haCard).borderTopWidth };
+        }, { themeShadow, raised, show });
+        assert.equal(result.shadow, show ? themeShadow : "none", "Toggle must override and restore HA theme shadows");
+        assert.equal(result.border, "1px", "Shadow toggle must preserve the card border");
+      }
+    }
+  }
   assert.deepEqual(errors, [], "Browser runtime errors");
-  console.log(`Passed ${visibilityCases} visibility/width/locale/chart combinations and ${cases} width/locale/unit combinations, four battery states, both charts, hidden chart, legacy estimate, year boundary and full-date tooltips.`);
+  console.log(`Passed ${appearanceCases} appearance combinations, ${visibilityCases} visibility/width/locale/chart combinations and ${cases} width/locale/unit combinations, four battery states, both charts, hidden chart, legacy estimate, year boundary and full-date tooltips.`);
 } finally {
   await browser?.close();
   await new Promise((done) => server.close(done));

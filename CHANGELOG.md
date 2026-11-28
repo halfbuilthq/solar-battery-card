@@ -5,6 +5,25 @@ Semantic Versioning.
 
 ## [Unreleased]
 
+## [0.5.1] - 2026-11-29
+
+### Added
+
+- Separate battery fill and percentage colour switches, controlled by the existing
+  master charge-colour switch. Both default to on for backwards compatibility.
+  English/German editor controls and YAML examples. Thanks to @whyisthisbroken
+  for #16 and @daedos for the shadow follow-up and feedback.
+
+### Fixed
+
+- Give the battery estimate/status caption its own full-width row and wrap at
+  word boundaries, avoiding mid-word breaks in German reserve messages (#16).
+- Disable Home Assistant’s `--ha-card-box-shadow` on the card when **Show card
+  shadow** is off, so theme styles inside `ha-card` also receive the override.
+  Restore the theme shadow when enabled. Follow-up to #15.
+- Browser regression checks now register an HA-style `ha-card` with a shadow
+  root and verify theme shadow overrides, raised cards and repeated toggles.
+
 ## [0.5.0] - 2026-11-28
 
 ### Added

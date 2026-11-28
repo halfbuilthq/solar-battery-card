@@ -33,6 +33,7 @@ export const cardStyles = css`
   }
 
   ha-card.no-shadow {
+    --ha-card-box-shadow: none;
     box-shadow: none;
   }
 
@@ -40,7 +41,7 @@ export const cardStyles = css`
   .battery-hero[data-charge-level="warning"] { --battery-charge-color: var(--warning-color, #ffb300); }
   .battery-hero[data-charge-level="critical"] { --battery-charge-color: var(--error-color, #db4437); }
   .battery-hero[data-charge-level="unknown"] { --battery-charge-color: var(--secondary-text-color, #707785); }
-  .battery-hero:not([data-charge-level="off"]) .percentage { color: var(--battery-charge-color); }
+  .battery-hero:not([data-charge-level="off"])[data-color-percentage="true"] .percentage { color: var(--battery-charge-color); }
 
   .card {
     container-type: inline-size;
@@ -183,12 +184,14 @@ export const cardStyles = css`
   }
 
   .forecast {
+    grid-column: 1 / -1;
     display: block;
     margin-top: 8px;
     color: var(--success-color, #2d963f);
     font-size: 14px;
     line-height: 1.3;
-    overflow-wrap: anywhere;
+    overflow-wrap: normal;
+    word-break: normal;
   }
 
   .battery-graphic {
@@ -208,10 +211,14 @@ export const cardStyles = css`
     border-radius: 11px;
   }
 
+  .battery-hero:not([data-charge-level="off"])[data-color-fill="true"] .battery-fill {
+    background: var(--battery-charge-color);
+  }
+
   .battery-fill {
     height: 100%;
     border-radius: 5px;
-    background: var(--battery-charge-color, var(--success-color, #2d963f));
+    background: var(--success-color, #2d963f);
     transition: width 300ms ease;
   }
 
