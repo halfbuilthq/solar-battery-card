@@ -2,7 +2,7 @@ import "./forecast-chart";
 import { localDay, solarForecast } from "./forecast";
 import { mdiBatteryCharging, mdiSolarPower, mdiHomeLightningBolt } from "@mdi/js";
 import { LitElement, html, nothing, svg, type PropertyValues } from "lit";
-import { estimateBattery, formatForecastTime } from "./battery";
+import { batteryChargeLevel, estimateBattery, formatForecastTime } from "./battery";
 import { cardStyles } from "./styles";
 import { localize } from "./localize";
 import {
@@ -519,7 +519,7 @@ export class SolarBatteryCard extends LitElement {
             : localize("footer.drawing", locale);
 
     return html`
-      <ha-card>
+      <ha-card class=${config.show_card_shadow === false ? "no-shadow" : ""}>
         <div class="card">
           <header class="header">
             <div class="title-group">
@@ -541,7 +541,7 @@ export class SolarBatteryCard extends LitElement {
             </div>` : nothing}
           </header>
 
-          ${showBattery ? html`<section class="battery-hero" aria-label=${localize("battery.aria_status", locale)}>
+          ${showBattery ? html`<section class="battery-hero" data-charge-level=${config.battery_color_by_soc ? batteryChargeLevel(rawSoc, config.battery_soc_warning, config.battery_soc_critical) ?? "unknown" : "off"} aria-label=${localize("battery.aria_status", locale)}>
             <div>
               <div class="percentage">${Math.round(stateOfCharge)}<span>%</span></div>
               <strong class="forecast" title=${forecastDescription}>

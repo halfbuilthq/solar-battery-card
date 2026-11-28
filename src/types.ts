@@ -32,6 +32,10 @@ export interface SolarBatteryCardConfig {
   title?: string;
   show_solar?: boolean;
   show_battery?: boolean;
+  show_card_shadow?: boolean;
+  battery_color_by_soc?: boolean;
+  battery_soc_warning?: number;
+  battery_soc_critical?: number;
   battery_soc?: string;
   solar_power?: string;
   home_power: string;

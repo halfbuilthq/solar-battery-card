@@ -5,6 +5,25 @@ Semantic Versioning.
 
 ## [Unreleased]
 
+## [0.5.0] - 2026-11-28
+
+### Added
+
+- Optional battery charge colours for the fill and percentage, with configurable
+  yellow/red thresholds (20%/10% by default), plus a card shadow toggle.
+- English and German visual editor controls and YAML documentation. Existing
+  appearance is preserved by default. Thanks to @daedos for requesting these
+  options in #15.
+
+### Configuration
+
+- Enable **Colour by charge level** in the visual editor or set
+  `battery_color_by_soc: true`. Green starts at 20%, yellow starts at 10%, and
+  red applies below 10%. Adjust `battery_soc_warning` and
+  `battery_soc_critical` to change the boundaries.
+- Turn off **Show card shadow** or set `show_card_shadow: false` to remove
+  the outer shadow. Colours default to off; the shadow defaults to on.
+
 ## [0.4.0] - 2026-11-10
 
 ### Added

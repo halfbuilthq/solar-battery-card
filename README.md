@@ -11,6 +11,25 @@ the default HACS catalogue.
 
 ![Solar & Battery Card preview](docs/production-preview.png)
 
+## Battery colours and card shadow
+
+Enable **Colour by charge level** under behaviour in the visual editor to colour
+both the battery fill and percentage. Charging status stays separate. Colours use
+Home Assistant's success, warning and error theme colours. Invalid or unavailable
+charge readings use a neutral colour.
+
+```yaml
+battery_color_by_soc: true
+battery_soc_warning: 20   # green at 20% and above; yellow below 20%
+battery_soc_critical: 10  # red below 10%; yellow at exactly 10%
+show_card_shadow: false
+```
+
+Thresholds must be percentages from 0 to 100, with red below yellow. Clearing a
+threshold restores its default. **Show card shadow** is available in the visual
+editor too. Colours default to off and the shadow defaults to on, preserving
+existing cards.
+
 ## Features
 
 - Independent solar and battery visibility for solar-only or battery-only systems

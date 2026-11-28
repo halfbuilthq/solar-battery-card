@@ -1,4 +1,14 @@
 const EN = {
+  "editor.field.show_card_shadow": "Show card shadow",
+  "editor.field.battery_color_by_soc": "Colour by charge level",
+  "editor.field.battery_soc_warning": "Yellow below",
+  "editor.field.battery_soc_critical": "Red below",
+  "editor.helper.show_card_shadow": "Turn off to remove the outer card shadow. Default: on.",
+  "editor.helper.battery_color_by_soc": "Colour the battery fill and percentage green, yellow or red. Charging status stays separate. Default: off.",
+  "editor.helper.battery_soc_warning": "Yellow below this percentage; green at or above it. Default: 20%.",
+  "editor.helper.battery_soc_critical": "Red below this percentage. Must be lower than the yellow threshold. Default: 10%.",
+  "editor.error.soc_thresholds": "Charge thresholds must be finite percentages from 0 to 100, with red below yellow.",
+
   "editor.field.show_solar": "Show solar",
   "editor.field.show_battery": "Show battery",
   "editor.helper.show_solar": "Show solar readings and forecasts. Turn off for a system without solar; solar sensors are then optional.",
@@ -131,6 +141,16 @@ const EN = {
 export type TranslationKey = keyof typeof EN;
 
 const DE: Record<TranslationKey, string> = {
+  "editor.field.show_card_shadow": "Kartenschatten anzeigen",
+  "editor.field.battery_color_by_soc": "Farbe nach Ladezustand",
+  "editor.field.battery_soc_warning": "Gelb unter",
+  "editor.field.battery_soc_critical": "Rot unter",
+  "editor.helper.show_card_shadow": "Ausschalten, um den äußeren Kartenschatten zu entfernen. Standard: ein.",
+  "editor.helper.battery_color_by_soc": "Batteriefüllung und Prozentwert grün, gelb oder rot färben. Der Ladestatus bleibt separat. Standard: aus.",
+  "editor.helper.battery_soc_warning": "Unter diesem Prozentwert gelb, ab diesem Wert grün. Standard: 20%.",
+  "editor.helper.battery_soc_critical": "Unter diesem Prozentwert rot. Muss unter der gelben Grenze liegen. Standard: 10%.",
+  "editor.error.soc_thresholds": "Ladegrenzen müssen endliche Prozentwerte von 0 bis 100 sein; die rote Grenze muss unter der gelben liegen.",
+
   "editor.field.show_solar": "Solar anzeigen",
   "editor.field.show_battery": "Batterie anzeigen",
   "editor.helper.show_solar": "Solarwerte und Prognosen anzeigen. Für Anlagen ohne Solar ausschalten; Solarsensoren sind dann optional.",

@@ -1,3 +1,9 @@
+/** Unknown/out-of-range readings must not imply a healthy or empty battery. */
+export function batteryChargeLevel(soc: number | undefined, warning = 20, critical = 10): "normal" | "warning" | "critical" | undefined {
+  if (soc === undefined || !Number.isFinite(soc) || soc < 0 || soc > 100) return undefined;
+  return soc < critical ? "critical" : soc < warning ? "warning" : "normal";
+}
+
 /** Absolute SOC, with reserve expressed on the same 0–100% scale. */
 export function batteryEnergy(
   soc: number | undefined,

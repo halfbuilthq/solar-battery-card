@@ -7,6 +7,10 @@ export const DEFAULT_CONFIG: Partial<SolarBatteryCardConfig> = {
   show_power_chart: true,
   show_solar: true,
   show_battery: true,
+  show_card_shadow: true,
+  battery_color_by_soc: false,
+  battery_soc_warning: 20,
+  battery_soc_critical: 10,
   power_unit: "kW",
   energy_unit: "kWh",
   battery_lower_soc: 0,
@@ -29,6 +33,10 @@ const ENTITY_FIELDS = [
 ] as const;
 
 const LABELLED_FIELDS = [
+  "show_card_shadow",
+  "battery_color_by_soc",
+  "battery_soc_warning",
+  "battery_soc_critical",
   "show_solar",
   "show_battery",
   "title",
@@ -61,6 +69,10 @@ const LABELLED_FIELDS = [
 ] as const;
 
 const HELPED_FIELDS = [
+  "show_card_shadow",
+  "battery_color_by_soc",
+  "battery_soc_warning",
+  "battery_soc_critical",
   "show_solar",
   "show_battery",
   "solar_forecast_today",
@@ -123,6 +135,7 @@ export function getConfigForm(locale?: string, config?: Partial<SolarBatteryCard
     schema: visibleFields([
       { name: "show_solar", selector: { boolean: {} } },
       { name: "show_battery", selector: { boolean: {} } },
+      { name: "show_card_shadow", selector: { boolean: {} } },
       { name: "title", selector: { text: {} } },
       {
         type: "expandable",
@@ -203,6 +216,9 @@ export function getConfigForm(locale?: string, config?: Partial<SolarBatteryCard
           },
           { name: "battery_total_capacity", selector: { number: { min: 0.01, step: 0.01, mode: "box", unit_of_measurement: "kWh" } } },
           { name: "battery_lower_soc", selector: { number: { min: 0, max: 99.99, step: 0.01, mode: "box", unit_of_measurement: "%" } } },
+          { name: "battery_color_by_soc", selector: { boolean: {} } },
+          { name: "battery_soc_warning", selector: { number: { min: 0, max: 100, step: 0.1, mode: "box", unit_of_measurement: "%" } } },
+          { name: "battery_soc_critical", selector: { number: { min: 0, max: 100, step: 0.1, mode: "box", unit_of_measurement: "%" } } },
           { name: "battery_positive_is_charging", selector: { boolean: {} } },
           { name: "grid_positive_is_export", selector: { boolean: {} } },
           { name: "show_power_chart", selector: { boolean: {} } }
@@ -231,7 +247,7 @@ export function validateConfig(
       throw new Error(localize("editor.error.unit", locale, { field: fieldLabel(field, locale) }));
     }
   }
-  for (const field of ["show_solar", "show_battery"] as const) {
+  for (const field of ["show_solar", "show_battery", "show_card_shadow"] as const) {
     if (typeof config[field] !== "boolean") throw new Error(localize("editor.error.boolean", locale, { field: fieldLabel(field, locale) }));
   }
   if (config.show_solar !== false) {
@@ -261,6 +277,15 @@ export function validateConfig(
     }
   }
   if (config.show_battery !== false) {
+    if (typeof config.battery_color_by_soc !== "boolean") {
+      throw new Error(localize("editor.error.boolean", locale, { field: fieldLabel("battery_color_by_soc", locale) }));
+    }
+    const warning = config.battery_soc_warning!;
+    const critical = config.battery_soc_critical!;
+    if (typeof warning !== "number" || !Number.isFinite(warning) || warning < 0 || warning > 100 ||
+        typeof critical !== "number" || !Number.isFinite(critical) || critical < 0 || critical > 100 || critical >= warning) {
+      throw new Error(localize("editor.error.soc_thresholds", locale));
+    }
     const capacity = config.battery_total_capacity;
     const reserve = config.battery_lower_soc ?? 0;
     if (capacity !== undefined && (typeof capacity !== "number" || !Number.isFinite(capacity) || capacity <= 0)) {
@@ -299,7 +324,7 @@ export function cardTitle(
 
 export function normalizeConfig(config: SolarBatteryCardConfig): SolarBatteryCardConfig {
   const cleaned = { ...config };
-  for (const field of ["show_solar", "show_battery", "power_unit", "energy_unit", "solar_forecast_today", "battery_total_capacity", "battery_lower_soc", "show_forecast_line", "solar_forecast_mode", "solar_forecast_attribute", "solar_forecast_time_field", "solar_forecast_value_field", "solar_forecast_input_unit", "solar_forecast_interval_minutes", "solar_forecast_time_is_end"] as const) {
+  for (const field of ["show_card_shadow", "battery_color_by_soc", "battery_soc_warning", "battery_soc_critical", "show_solar", "show_battery", "power_unit", "energy_unit", "solar_forecast_today", "battery_total_capacity", "battery_lower_soc", "show_forecast_line", "solar_forecast_mode", "solar_forecast_attribute", "solar_forecast_time_field", "solar_forecast_value_field", "solar_forecast_input_unit", "solar_forecast_interval_minutes", "solar_forecast_time_is_end"] as const) {
     const value: unknown = cleaned[field];
     if (value === undefined || value === null || value === "") delete cleaned[field];
   }

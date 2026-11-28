@@ -32,6 +32,16 @@ export const cardStyles = css`
     );
   }
 
+  ha-card.no-shadow {
+    box-shadow: none;
+  }
+
+  .battery-hero[data-charge-level="normal"] { --battery-charge-color: var(--success-color, #2d963f); }
+  .battery-hero[data-charge-level="warning"] { --battery-charge-color: var(--warning-color, #ffb300); }
+  .battery-hero[data-charge-level="critical"] { --battery-charge-color: var(--error-color, #db4437); }
+  .battery-hero[data-charge-level="unknown"] { --battery-charge-color: var(--secondary-text-color, #707785); }
+  .battery-hero:not([data-charge-level="off"]) .percentage { color: var(--battery-charge-color); }
+
   .card {
     container-type: inline-size;
   }
@@ -201,7 +211,7 @@ export const cardStyles = css`
   .battery-fill {
     height: 100%;
     border-radius: 5px;
-    background: var(--success-color, #2d963f);
+    background: var(--battery-charge-color, var(--success-color, #2d963f));
     transition: width 300ms ease;
   }
 

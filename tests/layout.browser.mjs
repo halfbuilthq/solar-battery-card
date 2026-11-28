@@ -165,6 +165,30 @@ try {
     await page.screenshot({ path: resolve(screenshotDirectory, "layout-1280x800.png") });
 
   }
+  await page.evaluate(() => document.querySelector("#second")?.remove());
+  await configure({ width: 320 });
+  for (const [soc, expected] of [[9, "critical"], [10, "warning"], [20, "normal"], ["unavailable", "unknown"]]) {
+    const result = await page.locator("solar-battery-card").evaluate(async (card, soc) => {
+      card.setConfig({ ...card._config, battery_color_by_soc: true, show_card_shadow: false });
+      card.hass = { ...card.hass, states: { ...card.hass.states, "sensor.soc": { ...card.hass.states["sensor.soc"], state: String(soc) } } };
+      await card.updateComplete;
+      const root = card.shadowRoot;
+      return { level: root.querySelector(".battery-hero").dataset.chargeLevel,
+        fill: getComputedStyle(root.querySelector(".battery-fill")).backgroundColor,
+        percentage: getComputedStyle(root.querySelector(".percentage")).color,
+        shadow: getComputedStyle(root.querySelector("ha-card")).boxShadow };
+    }, soc);
+    assert.equal(result.level, expected);
+    assert.equal(result.fill, result.percentage);
+    assert.equal(result.shadow, "none");
+    if (screenshotDirectory && soc === 9) await page.locator("solar-battery-card").screenshot({ path: resolve(screenshotDirectory, "charge-critical.png") });
+  }
+  await page.locator("solar-battery-card").evaluate(async (card) => {
+    card.setConfig({ ...card._config, battery_color_by_soc: false, show_card_shadow: true });
+    await card.updateComplete;
+  });
+  assert.equal(await page.locator("solar-battery-card .battery-hero").getAttribute("data-charge-level"), "off");
+  assert.notEqual(await page.locator("solar-battery-card ha-card").evaluate(el => getComputedStyle(el).boxShadow), "none");
   assert.deepEqual(errors, [], "Browser runtime errors");
   console.log(`Passed ${visibilityCases} visibility/width/locale/chart combinations and ${cases} width/locale/unit combinations, four battery states, both charts, hidden chart, legacy estimate, year boundary and full-date tooltips.`);
 } finally {
