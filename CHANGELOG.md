@@ -5,6 +5,18 @@ Semantic Versioning.
 
 ## [Unreleased]
 
+## [0.5.2] - 2026-11-30
+
+### Fixed
+
+- Battery estimate captions and tooltips now respect Home Assistant’s date format
+  (language, browser/system, DMY, MDY or YMD), 12/24-hour clock and local/server
+  timezone preferences (#17). UI language no longer overrides the selected date
+  format. Both total-capacity and legacy charging estimates use the same formatter.
+- Preserve short captions, full tooltip dates and year boundaries, with regional
+  browser regression coverage for Australian date order. Thanks to @biocatalyst
+  for the report in #17.
+
 ## [0.5.1] - 2026-11-29
 
 ### Added

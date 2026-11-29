@@ -11,6 +11,14 @@ the default HACS catalogue.
 
 ![Solar & Battery Card preview](docs/production-preview.png)
 
+## Battery estimate dates
+
+Battery estimates use your Home Assistant profile’s date format, time format and
+local/server timezone preferences. Select **System** for the date format to use
+the browser’s regional format (for example, day/month in Australia), or select an
+explicit DMY, MDY or YMD order. The UI language remains independent. Captions omit
+today’s date and keep other dates compact; hover for the full date including year.
+
 ## Battery colours and card shadow
 
 Enable **Colour by charge level** under behaviour in the visual editor to colour

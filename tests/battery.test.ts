@@ -79,3 +79,26 @@ describe("forecast dates", () => {
     expect(formatForecastTime(later, "en-US", now, "Australia/Sydney")).toContain("Oct 12, 2026");
   });
 });
+
+describe("Home Assistant regional preferences", () => {
+  const now = new Date("2026-11-29T20:00:00Z");
+  const later = new Date("2026-12-01T22:00:00Z");
+  it.each([["DMY", "02/12", "02/12/2026"], ["MDY", "12/02", "12/02/2026"], ["YMD", "12/02", "2026/12/02"]] as const)("honours %s independently of the UI language", (date_format, compact, full) => {
+    const preferences = { date_format, time_format: "24" };
+    expect(formatForecastTime(later, "en-US", now, "Australia/Sydney", true, preferences)).toBe(`${compact}, 09:00`);
+    expect(formatForecastTime(later, "en-US", now, "Australia/Sydney", false, preferences)).toBe(`${full}, 09:00`);
+  });
+  it("respects 12/24 hour clocks independently of date order", () => {
+    const sameDay = new Date("2026-11-29T23:00:00Z");
+    expect(formatForecastTime(sameDay, "en-US", now, "Australia/Sydney", true, { time_format: "24" })).toBe("10:00");
+    expect(formatForecastTime(sameDay, "en-US", now, "Australia/Sydney", true, { time_format: "12" })).toBe("10:00 AM");
+    expect(formatForecastTime(new Date("2026-11-30T13:00:00Z"), "en-US", now, "Australia/Sydney", true, { date_format: "DMY", time_format: "24" })).toBe("01/12, 00:00");
+  });
+  it("uses regional language formats when selected", () => {
+    expect(formatForecastTime(later, "en-AU", now, "Australia/Sydney", true, { date_format: "language", time_format: "24" })).toBe("02/12, 09:00");
+    expect(formatForecastTime(later, "en-US", now, "Australia/Sydney", true, { date_format: "language", time_format: "24" })).toBe("12/02, 09:00");
+  });
+  it("keeps the year when an explicit date order crosses New Year", () => {
+    expect(formatForecastTime(new Date("2027-01-01T00:00:00Z"), "en-US", new Date("2026-12-31T00:00:00Z"), "UTC", true, { date_format: "DMY", time_format: "24" })).toBe("01/01/2027, 00:00");
+  });
+});

@@ -1,15 +1,15 @@
-const ne = globalThis, Se = ne.ShadowRoot && (ne.ShadyCSS === void 0 || ne.ShadyCSS.nativeShadow) && "adoptedStyleSheets" in Document.prototype && "replace" in CSSStyleSheet.prototype, Ee = /* @__PURE__ */ Symbol(), Te = /* @__PURE__ */ new WeakMap();
-let Ze = class {
+const le = globalThis, Ee = le.ShadowRoot && (le.ShadyCSS === void 0 || le.ShadyCSS.nativeShadow) && "adoptedStyleSheets" in Document.prototype && "replace" in CSSStyleSheet.prototype, Ce = /* @__PURE__ */ Symbol(), Me = /* @__PURE__ */ new WeakMap();
+let Ke = class {
   constructor(e, t, o) {
-    if (this._$cssResult$ = !0, o !== Ee) throw Error("CSSResult is not constructable. Use `unsafeCSS` or `css` instead.");
+    if (this._$cssResult$ = !0, o !== Ce) throw Error("CSSResult is not constructable. Use `unsafeCSS` or `css` instead.");
     this.cssText = e, this.t = t;
   }
   get styleSheet() {
     let e = this.o;
     const t = this.t;
-    if (Se && e === void 0) {
+    if (Ee && e === void 0) {
       const o = t !== void 0 && t.length === 1;
-      o && (e = Te.get(t)), e === void 0 && ((this.o = e = new CSSStyleSheet()).replaceSync(this.cssText), o && Te.set(t, e));
+      o && (e = Me.get(t)), e === void 0 && ((this.o = e = new CSSStyleSheet()).replaceSync(this.cssText), o && Me.set(t, e));
     }
     return e;
   }
@@ -17,25 +17,25 @@ let Ze = class {
     return this.cssText;
   }
 };
-const dt = (r) => new Ze(typeof r == "string" ? r : r + "", void 0, Ee), Ce = (r, ...e) => {
+const dt = (r) => new Ke(typeof r == "string" ? r : r + "", void 0, Ce), ze = (r, ...e) => {
   const t = r.length === 1 ? r[0] : e.reduce((o, a, i) => o + ((s) => {
     if (s._$cssResult$ === !0) return s.cssText;
     if (typeof s == "number") return s;
     throw Error("Value passed to 'css' function must be a 'css' function result: " + s + ". Use 'unsafeCSS' to pass non-literal values, but take care to ensure page security.");
   })(a) + r[i + 1], r[0]);
-  return new Ze(t, r, Ee);
+  return new Ke(t, r, Ce);
 }, ht = (r, e) => {
-  if (Se) r.adoptedStyleSheets = e.map((t) => t instanceof CSSStyleSheet ? t : t.styleSheet);
+  if (Ee) r.adoptedStyleSheets = e.map((t) => t instanceof CSSStyleSheet ? t : t.styleSheet);
   else for (const t of e) {
-    const o = document.createElement("style"), a = ne.litNonce;
+    const o = document.createElement("style"), a = le.litNonce;
     a !== void 0 && o.setAttribute("nonce", a), o.textContent = t.cssText, r.appendChild(o);
   }
-}, Me = Se ? (r) => r : (r) => r instanceof CSSStyleSheet ? ((e) => {
+}, De = Ee ? (r) => r : (r) => r instanceof CSSStyleSheet ? ((e) => {
   let t = "";
   for (const o of e.cssRules) t += o.cssText;
   return dt(t);
 })(r) : r;
-const { is: pt, defineProperty: ut, getOwnPropertyDescriptor: _t, getOwnPropertyNames: ft, getOwnPropertySymbols: gt, getPrototypeOf: yt } = Object, ue = globalThis, Ie = ue.trustedTypes, mt = Ie ? Ie.emptyScript : "", bt = ue.reactiveElementPolyfillSupport, J = (r, e) => r, ve = { toAttribute(r, e) {
+const { is: pt, defineProperty: ut, getOwnPropertyDescriptor: _t, getOwnPropertyNames: ft, getOwnPropertySymbols: gt, getPrototypeOf: yt } = Object, _e = globalThis, Ie = _e.trustedTypes, mt = Ie ? Ie.emptyScript : "", bt = _e.reactiveElementPolyfillSupport, J = (r, e) => r, we = { toAttribute(r, e) {
   switch (e) {
     case Boolean:
       r = r ? mt : null;
@@ -63,16 +63,16 @@ const { is: pt, defineProperty: ut, getOwnPropertyDescriptor: _t, getOwnProperty
       }
   }
   return t;
-} }, Ye = (r, e) => !pt(r, e), De = { attribute: !0, type: String, converter: ve, reflect: !1, useDefault: !1, hasChanged: Ye };
-Symbol.metadata ??= /* @__PURE__ */ Symbol("metadata"), ue.litPropertyMetadata ??= /* @__PURE__ */ new WeakMap();
-let B = class extends HTMLElement {
+} }, Ye = (r, e) => !pt(r, e), Ne = { attribute: !0, type: String, converter: we, reflect: !1, useDefault: !1, hasChanged: Ye };
+Symbol.metadata ??= /* @__PURE__ */ Symbol("metadata"), _e.litPropertyMetadata ??= /* @__PURE__ */ new WeakMap();
+let V = class extends HTMLElement {
   static addInitializer(e) {
     this._$Ei(), (this.l ??= []).push(e);
   }
   static get observedAttributes() {
     return this.finalize(), this._$Eh && [...this._$Eh.keys()];
   }
-  static createProperty(e, t = De) {
+  static createProperty(e, t = Ne) {
     if (t.state && (t.attribute = !1), this._$Ei(), this.prototype.hasOwnProperty(e) && ((t = Object.create(t)).wrapped = !0), this.elementProperties.set(e, t), !t.noAccessor) {
       const o = /* @__PURE__ */ Symbol(), a = this.getPropertyDescriptor(e, o, t);
       a !== void 0 && ut(this.prototype, e, a);
@@ -85,12 +85,12 @@ let B = class extends HTMLElement {
       this[t] = s;
     } };
     return { get: a, set(s) {
-      const d = a?.call(this);
-      i?.call(this, s), this.requestUpdate(e, d, o);
+      const h = a?.call(this);
+      i?.call(this, s), this.requestUpdate(e, h, o);
     }, configurable: !0, enumerable: !0 };
   }
   static getPropertyOptions(e) {
-    return this.elementProperties.get(e) ?? De;
+    return this.elementProperties.get(e) ?? Ne;
   }
   static _$Ei() {
     if (this.hasOwnProperty(J("elementProperties"))) return;
@@ -119,8 +119,8 @@ let B = class extends HTMLElement {
     const t = [];
     if (Array.isArray(e)) {
       const o = new Set(e.flat(1 / 0).reverse());
-      for (const a of o) t.unshift(Me(a));
-    } else e !== void 0 && t.push(Me(e));
+      for (const a of o) t.unshift(De(a));
+    } else e !== void 0 && t.push(De(e));
     return t;
   }
   static _$Eu(e, t) {
@@ -162,17 +162,17 @@ let B = class extends HTMLElement {
   _$ET(e, t) {
     const o = this.constructor.elementProperties.get(e), a = this.constructor._$Eu(e, o);
     if (a !== void 0 && o.reflect === !0) {
-      const i = (o.converter?.toAttribute !== void 0 ? o.converter : ve).toAttribute(t, o.type);
+      const i = (o.converter?.toAttribute !== void 0 ? o.converter : we).toAttribute(t, o.type);
       this._$Em = e, i == null ? this.removeAttribute(a) : this.setAttribute(a, i), this._$Em = null;
     }
   }
   _$AK(e, t) {
     const o = this.constructor, a = o._$Eh.get(e);
     if (a !== void 0 && this._$Em !== a) {
-      const i = o.getPropertyOptions(a), s = typeof i.converter == "function" ? { fromAttribute: i.converter } : i.converter?.fromAttribute !== void 0 ? i.converter : ve;
+      const i = o.getPropertyOptions(a), s = typeof i.converter == "function" ? { fromAttribute: i.converter } : i.converter?.fromAttribute !== void 0 ? i.converter : we;
       this._$Em = a;
-      const d = s.fromAttribute(t, i.type);
-      this[a] = d ?? this._$Ej?.get(a) ?? d, this._$Em = null;
+      const h = s.fromAttribute(t, i.type);
+      this[a] = h ?? this._$Ej?.get(a) ?? h, this._$Em = null;
     }
   }
   requestUpdate(e, t, o, a = !1, i) {
@@ -208,8 +208,8 @@ let B = class extends HTMLElement {
       }
       const o = this.constructor.elementProperties;
       if (o.size > 0) for (const [a, i] of o) {
-        const { wrapped: s } = i, d = this[a];
-        s !== !0 || this._$AL.has(a) || d === void 0 || this.C(a, void 0, i, d);
+        const { wrapped: s } = i, h = this[a];
+        s !== !0 || this._$AL.has(a) || h === void 0 || this.C(a, void 0, i, h);
       }
     }
     let e = !1;
@@ -246,23 +246,23 @@ let B = class extends HTMLElement {
   firstUpdated(e) {
   }
 };
-B.elementStyles = [], B.shadowRootOptions = { mode: "open" }, B[J("elementProperties")] = /* @__PURE__ */ new Map(), B[J("finalized")] = /* @__PURE__ */ new Map(), bt?.({ ReactiveElement: B }), (ue.reactiveElementVersions ??= []).push("2.1.2");
-const ze = globalThis, Ne = (r) => r, le = ze.trustedTypes, Fe = le ? le.createPolicy("lit-html", { createHTML: (r) => r }) : void 0, Xe = "$lit$", M = `lit$${Math.random().toFixed(9).slice(2)}$`, Je = "?" + M, vt = `<${Je}>`, U = document, ee = () => U.createComment(""), te = (r) => r === null || typeof r != "object" && typeof r != "function", He = Array.isArray, wt = (r) => He(r) || typeof r?.[Symbol.iterator] == "function", fe = `[ 	
-\f\r]`, G = /<(?:(!--|\/[^a-zA-Z])|(\/?[a-zA-Z][^>\s]*)|(\/?$))/g, We = /-->/g, Oe = />/g, D = RegExp(`>|${fe}(?:([^\\s"'>=/]+)(${fe}*=${fe}*(?:[^ 	
-\f\r"'\`<>=]|("|')|))|$)`, "g"), Re = /'/g, Ue = /"/g, Qe = /^(?:script|style|textarea|title)$/i, et = (r) => (e, ...t) => ({ _$litType$: r, strings: e, values: t }), x = et(1), C = et(2), V = /* @__PURE__ */ Symbol.for("lit-noChange"), g = /* @__PURE__ */ Symbol.for("lit-nothing"), Be = /* @__PURE__ */ new WeakMap(), O = U.createTreeWalker(U, 129);
+V.elementStyles = [], V.shadowRootOptions = { mode: "open" }, V[J("elementProperties")] = /* @__PURE__ */ new Map(), V[J("finalized")] = /* @__PURE__ */ new Map(), bt?.({ ReactiveElement: V }), (_e.reactiveElementVersions ??= []).push("2.1.2");
+const He = globalThis, Fe = (r) => r, ce = He.trustedTypes, We = ce ? ce.createPolicy("lit-html", { createHTML: (r) => r }) : void 0, Xe = "$lit$", D = `lit$${Math.random().toFixed(9).slice(2)}$`, Je = "?" + D, vt = `<${Je}>`, B = document, ee = () => B.createComment(""), te = (r) => r === null || typeof r != "object" && typeof r != "function", Pe = Array.isArray, wt = (r) => Pe(r) || typeof r?.[Symbol.iterator] == "function", ge = `[ 	
+\f\r]`, Z = /<(?:(!--|\/[^a-zA-Z])|(\/?[a-zA-Z][^>\s]*)|(\/?$))/g, Oe = /-->/g, Re = />/g, N = RegExp(`>|${ge}(?:([^\\s"'>=/]+)(${ge}*=${ge}*(?:[^ 	
+\f\r"'\`<>=]|("|')|))|$)`, "g"), Ue = /'/g, Be = /"/g, Qe = /^(?:script|style|textarea|title)$/i, et = (r) => (e, ...t) => ({ _$litType$: r, strings: e, values: t }), k = et(1), H = et(2), j = /* @__PURE__ */ Symbol.for("lit-noChange"), g = /* @__PURE__ */ Symbol.for("lit-nothing"), Ve = /* @__PURE__ */ new WeakMap(), R = B.createTreeWalker(B, 129);
 function tt(r, e) {
-  if (!He(r) || !r.hasOwnProperty("raw")) throw Error("invalid template strings array");
-  return Fe !== void 0 ? Fe.createHTML(e) : e;
+  if (!Pe(r) || !r.hasOwnProperty("raw")) throw Error("invalid template strings array");
+  return We !== void 0 ? We.createHTML(e) : e;
 }
 const xt = (r, e) => {
   const t = r.length - 1, o = [];
-  let a, i = e === 2 ? "<svg>" : e === 3 ? "<math>" : "", s = G;
-  for (let d = 0; d < t; d++) {
-    const l = r[d];
+  let a, i = e === 2 ? "<svg>" : e === 3 ? "<math>" : "", s = Z;
+  for (let h = 0; h < t; h++) {
+    const l = r[h];
     let p, u, c = -1, y = 0;
-    for (; y < l.length && (s.lastIndex = y, u = s.exec(l), u !== null); ) y = s.lastIndex, s === G ? u[1] === "!--" ? s = We : u[1] !== void 0 ? s = Oe : u[2] !== void 0 ? (Qe.test(u[2]) && (a = RegExp("</" + u[2], "g")), s = D) : u[3] !== void 0 && (s = D) : s === D ? u[0] === ">" ? (s = a ?? G, c = -1) : u[1] === void 0 ? c = -2 : (c = s.lastIndex - u[2].length, p = u[1], s = u[3] === void 0 ? D : u[3] === '"' ? Ue : Re) : s === Ue || s === Re ? s = D : s === We || s === Oe ? s = G : (s = D, a = void 0);
-    const f = s === D && r[d + 1].startsWith("/>") ? " " : "";
-    i += s === G ? l + vt : c >= 0 ? (o.push(p), l.slice(0, c) + Xe + l.slice(c) + M + f) : l + M + (c === -2 ? d : f);
+    for (; y < l.length && (s.lastIndex = y, u = s.exec(l), u !== null); ) y = s.lastIndex, s === Z ? u[1] === "!--" ? s = Oe : u[1] !== void 0 ? s = Re : u[2] !== void 0 ? (Qe.test(u[2]) && (a = RegExp("</" + u[2], "g")), s = N) : u[3] !== void 0 && (s = N) : s === N ? u[0] === ">" ? (s = a ?? Z, c = -1) : u[1] === void 0 ? c = -2 : (c = s.lastIndex - u[2].length, p = u[1], s = u[3] === void 0 ? N : u[3] === '"' ? Be : Ue) : s === Be || s === Ue ? s = N : s === Oe || s === Re ? s = Z : (s = N, a = void 0);
+    const f = s === N && r[h + 1].startsWith("/>") ? " " : "";
+    i += s === Z ? l + vt : c >= 0 ? (o.push(p), l.slice(0, c) + Xe + l.slice(c) + D + f) : l + D + (c === -2 ? h : f);
   }
   return [tt(r, i + (r[t] || "<?>") + (e === 2 ? "</svg>" : e === 3 ? "</math>" : "")), o];
 };
@@ -271,40 +271,40 @@ class re {
     let a;
     this.parts = [];
     let i = 0, s = 0;
-    const d = e.length - 1, l = this.parts, [p, u] = xt(e, t);
-    if (this.el = re.createElement(p, o), O.currentNode = this.el.content, t === 2 || t === 3) {
+    const h = e.length - 1, l = this.parts, [p, u] = xt(e, t);
+    if (this.el = re.createElement(p, o), R.currentNode = this.el.content, t === 2 || t === 3) {
       const c = this.el.content.firstChild;
       c.replaceWith(...c.childNodes);
     }
-    for (; (a = O.nextNode()) !== null && l.length < d; ) {
+    for (; (a = R.nextNode()) !== null && l.length < h; ) {
       if (a.nodeType === 1) {
         if (a.hasAttributes()) for (const c of a.getAttributeNames()) if (c.endsWith(Xe)) {
-          const y = u[s++], f = a.getAttribute(c).split(M), $ = /([.?@])?(.*)/.exec(y);
-          l.push({ type: 1, index: i, name: $[2], strings: f, ctor: $[1] === "." ? kt : $[1] === "?" ? At : $[1] === "@" ? St : _e }), a.removeAttribute(c);
-        } else c.startsWith(M) && (l.push({ type: 6, index: i }), a.removeAttribute(c));
+          const y = u[s++], f = a.getAttribute(c).split(D), m = /([.?@])?(.*)/.exec(y);
+          l.push({ type: 1, index: i, name: m[2], strings: f, ctor: m[1] === "." ? kt : m[1] === "?" ? At : m[1] === "@" ? St : fe }), a.removeAttribute(c);
+        } else c.startsWith(D) && (l.push({ type: 6, index: i }), a.removeAttribute(c));
         if (Qe.test(a.tagName)) {
-          const c = a.textContent.split(M), y = c.length - 1;
+          const c = a.textContent.split(D), y = c.length - 1;
           if (y > 0) {
-            a.textContent = le ? le.emptyScript : "";
-            for (let f = 0; f < y; f++) a.append(c[f], ee()), O.nextNode(), l.push({ type: 2, index: ++i });
+            a.textContent = ce ? ce.emptyScript : "";
+            for (let f = 0; f < y; f++) a.append(c[f], ee()), R.nextNode(), l.push({ type: 2, index: ++i });
             a.append(c[y], ee());
           }
         }
       } else if (a.nodeType === 8) if (a.data === Je) l.push({ type: 2, index: i });
       else {
         let c = -1;
-        for (; (c = a.data.indexOf(M, c + 1)) !== -1; ) l.push({ type: 7, index: i }), c += M.length - 1;
+        for (; (c = a.data.indexOf(D, c + 1)) !== -1; ) l.push({ type: 7, index: i }), c += D.length - 1;
       }
       i++;
     }
   }
   static createElement(e, t) {
-    const o = U.createElement("template");
+    const o = B.createElement("template");
     return o.innerHTML = e, o;
   }
 }
 function q(r, e, t = r, o) {
-  if (e === V) return e;
+  if (e === j) return e;
   let a = o !== void 0 ? t._$Co?.[o] : t._$Cl;
   const i = te(e) ? void 0 : e._$litDirective$;
   return a?.constructor !== i && (a?._$AO?.(!1), i === void 0 ? a = void 0 : (a = new i(r), a._$AT(r, t, o)), o !== void 0 ? (t._$Co ??= [])[o] = a : t._$Cl = a), a !== void 0 && (e = q(r, a._$AS(r, e.values), a, o)), e;
@@ -320,17 +320,17 @@ class $t {
     return this._$AM._$AU;
   }
   u(e) {
-    const { el: { content: t }, parts: o } = this._$AD, a = (e?.creationScope ?? U).importNode(t, !0);
-    O.currentNode = a;
-    let i = O.nextNode(), s = 0, d = 0, l = o[0];
+    const { el: { content: t }, parts: o } = this._$AD, a = (e?.creationScope ?? B).importNode(t, !0);
+    R.currentNode = a;
+    let i = R.nextNode(), s = 0, h = 0, l = o[0];
     for (; l !== void 0; ) {
       if (s === l.index) {
         let p;
-        l.type === 2 ? p = new ae(i, i.nextSibling, this, e) : l.type === 1 ? p = new l.ctor(i, l.name, l.strings, this, e) : l.type === 6 && (p = new Et(i, this, e)), this._$AV.push(p), l = o[++d];
+        l.type === 2 ? p = new ae(i, i.nextSibling, this, e) : l.type === 1 ? p = new l.ctor(i, l.name, l.strings, this, e) : l.type === 6 && (p = new Et(i, this, e)), this._$AV.push(p), l = o[++h];
       }
-      s !== l?.index && (i = O.nextNode(), s++);
+      s !== l?.index && (i = R.nextNode(), s++);
     }
-    return O.currentNode = U, a;
+    return R.currentNode = B, a;
   }
   p(e) {
     let t = 0;
@@ -356,7 +356,7 @@ class ae {
     return this._$AB;
   }
   _$AI(e, t = this) {
-    e = q(this, e, t), te(e) ? e === g || e == null || e === "" ? (this._$AH !== g && this._$AR(), this._$AH = g) : e !== this._$AH && e !== V && this._(e) : e._$litType$ !== void 0 ? this.$(e) : e.nodeType !== void 0 ? this.T(e) : wt(e) ? this.k(e) : this._(e);
+    e = q(this, e, t), te(e) ? e === g || e == null || e === "" ? (this._$AH !== g && this._$AR(), this._$AH = g) : e !== this._$AH && e !== j && this._(e) : e._$litType$ !== void 0 ? this.$(e) : e.nodeType !== void 0 ? this.T(e) : wt(e) ? this.k(e) : this._(e);
   }
   O(e) {
     return this._$AA.parentNode.insertBefore(e, this._$AB);
@@ -365,7 +365,7 @@ class ae {
     this._$AH !== e && (this._$AR(), this._$AH = this.O(e));
   }
   _(e) {
-    this._$AH !== g && te(this._$AH) ? this._$AA.nextSibling.data = e : this.T(U.createTextNode(e)), this._$AH = e;
+    this._$AH !== g && te(this._$AH) ? this._$AA.nextSibling.data = e : this.T(B.createTextNode(e)), this._$AH = e;
   }
   $(e) {
     const { values: t, _$litType$: o } = e, a = typeof o == "number" ? this._$AC(e) : (o.el === void 0 && (o.el = re.createElement(tt(o.h, o.h[0]), this.options)), o);
@@ -376,11 +376,11 @@ class ae {
     }
   }
   _$AC(e) {
-    let t = Be.get(e.strings);
-    return t === void 0 && Be.set(e.strings, t = new re(e)), t;
+    let t = Ve.get(e.strings);
+    return t === void 0 && Ve.set(e.strings, t = new re(e)), t;
   }
   k(e) {
-    He(this._$AH) || (this._$AH = [], this._$AR());
+    Pe(this._$AH) || (this._$AH = [], this._$AR());
     const t = this._$AH;
     let o, a = 0;
     for (const i of e) a === t.length ? t.push(o = new ae(this.O(ee()), this.O(ee()), this, this.options)) : o = t[a], o._$AI(i), a++;
@@ -388,15 +388,15 @@ class ae {
   }
   _$AR(e = this._$AA.nextSibling, t) {
     for (this._$AP?.(!1, !0, t); e !== this._$AB; ) {
-      const o = Ne(e).nextSibling;
-      Ne(e).remove(), e = o;
+      const o = Fe(e).nextSibling;
+      Fe(e).remove(), e = o;
     }
   }
   setConnected(e) {
     this._$AM === void 0 && (this._$Cv = e, this._$AP?.(e));
   }
 }
-class _e {
+class fe {
   get tagName() {
     return this.element.tagName;
   }
@@ -409,11 +409,11 @@ class _e {
   _$AI(e, t = this, o, a) {
     const i = this.strings;
     let s = !1;
-    if (i === void 0) e = q(this, e, t, 0), s = !te(e) || e !== this._$AH && e !== V, s && (this._$AH = e);
+    if (i === void 0) e = q(this, e, t, 0), s = !te(e) || e !== this._$AH && e !== j, s && (this._$AH = e);
     else {
-      const d = e;
+      const h = e;
       let l, p;
-      for (e = i[0], l = 0; l < i.length - 1; l++) p = q(this, d[o + l], t, l), p === V && (p = this._$AH[l]), s ||= !te(p) || p !== this._$AH[l], p === g ? e = g : e !== g && (e += (p ?? "") + i[l + 1]), this._$AH[l] = p;
+      for (e = i[0], l = 0; l < i.length - 1; l++) p = q(this, h[o + l], t, l), p === j && (p = this._$AH[l]), s ||= !te(p) || p !== this._$AH[l], p === g ? e = g : e !== g && (e += (p ?? "") + i[l + 1]), this._$AH[l] = p;
     }
     s && !a && this.j(e);
   }
@@ -421,7 +421,7 @@ class _e {
     e === g ? this.element.removeAttribute(this.name) : this.element.setAttribute(this.name, e ?? "");
   }
 }
-class kt extends _e {
+class kt extends fe {
   constructor() {
     super(...arguments), this.type = 3;
   }
@@ -429,7 +429,7 @@ class kt extends _e {
     this.element[this.name] = e === g ? void 0 : e;
   }
 }
-class At extends _e {
+class At extends fe {
   constructor() {
     super(...arguments), this.type = 4;
   }
@@ -437,12 +437,12 @@ class At extends _e {
     this.element.toggleAttribute(this.name, !!e && e !== g);
   }
 }
-class St extends _e {
+class St extends fe {
   constructor(e, t, o, a, i) {
     super(e, t, o, a, i), this.type = 5;
   }
   _$AI(e, t = this) {
-    if ((e = q(this, e, t, 0) ?? g) === V) return;
+    if ((e = q(this, e, t, 0) ?? g) === j) return;
     const o = this._$AH, a = e === g && o !== g || e.capture !== o.capture || e.once !== o.once || e.passive !== o.passive, i = e !== g && (o === g || a);
     a && this.element.removeEventListener(this.name, this, o), i && this.element.addEventListener(this.name, this, e), this._$AH = e;
   }
@@ -461,8 +461,8 @@ class Et {
     q(this, e);
   }
 }
-const Ct = ze.litHtmlPolyfillSupport;
-Ct?.(re, ae), (ze.litHtmlVersions ??= []).push("3.3.3");
+const Ct = He.litHtmlPolyfillSupport;
+Ct?.(re, ae), (He.litHtmlVersions ??= []).push("3.3.3");
 const zt = (r, e, t) => {
   const o = t?.renderBefore ?? e;
   let a = o._$litPart$;
@@ -472,8 +472,8 @@ const zt = (r, e, t) => {
   }
   return a._$AI(r), a;
 };
-const Pe = globalThis;
-class R extends B {
+const Le = globalThis;
+class U extends V {
   constructor() {
     super(...arguments), this.renderOptions = { host: this }, this._$Do = void 0;
   }
@@ -492,27 +492,27 @@ class R extends B {
     super.disconnectedCallback(), this._$Do?.setConnected(!1);
   }
   render() {
-    return V;
+    return j;
   }
 }
-R._$litElement$ = !0, R.finalized = !0, Pe.litElementHydrateSupport?.({ LitElement: R });
-const Ht = Pe.litElementPolyfillSupport;
-Ht?.({ LitElement: R });
-(Pe.litElementVersions ??= []).push("4.2.2");
+U._$litElement$ = !0, U.finalized = !0, Le.litElementHydrateSupport?.({ LitElement: U });
+const Ht = Le.litElementPolyfillSupport;
+Ht?.({ LitElement: U });
+(Le.litElementVersions ??= []).push("4.2.2");
 const Pt = /* @__PURE__ */ new Set(["unknown", "unavailable", "none", ""]);
-function Le(r) {
+function Te(r) {
   if (!r || Pt.has(r.state.toLowerCase())) return;
   const e = Number(r.state);
   return Number.isFinite(e) ? e : void 0;
 }
 function I(r) {
-  const e = Le(r);
+  const e = Te(r);
   if (e === void 0) return;
   const t = r?.attributes.unit_of_measurement?.toLowerCase().replace(/\s/g, "");
   return t === "w" ? e / 1e3 : t === "mw" ? e / 1e6 : e;
 }
 function X(r) {
-  const e = Le(r);
+  const e = Te(r);
   if (e === void 0) return;
   const t = r?.attributes.unit_of_measurement?.toLowerCase().replace(/\s/g, "");
   return t === "wh" ? e / 1e3 : t === "mwh" ? e * 1e3 : e;
@@ -541,7 +541,7 @@ function Q(r, e = "kW", t = {}) {
     digits: e === "W" ? 0 : 2
   });
 }
-function ce(r, e = "kWh", t) {
+function de(r, e = "kWh", t) {
   return rt(r === void 0 ? void 0 : r * (e === "Wh" ? 1e3 : 1), e, {
     locale: t,
     digits: e === "Wh" ? 0 : 1
@@ -553,8 +553,8 @@ function Tt(r) {
   const t = X(r);
   return t !== void 0 && Number.isFinite(t) && t >= 0 ? t : void 0;
 }
-const K = /* @__PURE__ */ new Map();
-function we(r, e) {
+const G = /* @__PURE__ */ new Map();
+function xe(r, e) {
   const t = new Intl.DateTimeFormat("en-CA", {
     timeZone: e,
     year: "numeric",
@@ -563,21 +563,21 @@ function we(r, e) {
   }), o = (u) => {
     const c = t.formatToParts(u);
     return ["year", "month", "day"].map((y) => c.find((f) => f.type === y).value).join("-");
-  }, a = r.getTime(), i = o(a), s = `${t.resolvedOptions().timeZone}:${i}`, d = K.get(s);
-  if (d) return d;
+  }, a = r.getTime(), i = o(a), s = `${t.resolvedOptions().timeZone}:${i}`, h = G.get(s);
+  if (h) return h;
   const l = (u, c, y) => {
     for (; c - u > 1; ) {
-      const f = Math.floor((u + c) / 2), $ = o(f);
-      $ < i || y && $ === i ? u = f : c = f;
+      const f = Math.floor((u + c) / 2), m = o(f);
+      m < i || y && m === i ? u = f : c = f;
     }
     return c;
   }, p = {
     start: l(a - 36 * 36e5, a, !1),
     end: l(a, a + 36 * 36e5, !0)
   };
-  return K.size >= 8 && K.delete(K.keys().next().value), K.set(s, p), p;
+  return G.size >= 8 && G.delete(G.keys().next().value), G.set(s, p), p;
 }
-function ge(r, e) {
+function ye(r, e) {
   return e.split(".").reduce((t, o) => t && typeof t == "object" && Object.prototype.hasOwnProperty.call(t, o) ? t[o] : void 0, r);
 }
 function Mt(r) {
@@ -596,27 +596,27 @@ function ot(r, e, t) {
       points: [{ timestamp: t.start, kwh: c }, { timestamp: t.end, kwh: c }]
     };
   }
-  const a = ge(r.attributes, e.solar_forecast_attribute ?? "forecast");
+  const a = ye(r.attributes, e.solar_forecast_attribute ?? "forecast");
   if (!Array.isArray(a) || a.length === 0) return o("missing");
   const i = (e.solar_forecast_interval_minutes ?? 60) * 6e4, s = e.solar_forecast_input_unit ?? "kWh";
   if (!Number.isFinite(i) || i <= 0 || !["Wh", "kWh", "MWh", "W", "kW"].includes(s)) return o("invalid");
-  const d = [];
+  const h = [];
   for (const c of a) {
-    const y = Mt(ge(c, e.solar_forecast_time_field ?? "start"));
+    const y = Mt(ye(c, e.solar_forecast_time_field ?? "start"));
     if (y === void 0) return o("invalid");
-    const f = e.solar_forecast_time_is_end ? y - i : y, $ = f + i;
-    if ($ <= t.start || f >= t.end) continue;
-    const k = ge(c, e.solar_forecast_value_field ?? "energy");
-    if (typeof k != "number" && typeof k != "string" || String(k).trim() === "") return o("invalid");
-    const w = Number(k);
+    const f = e.solar_forecast_time_is_end ? y - i : y, m = f + i;
+    if (m <= t.start || f >= t.end) continue;
+    const x = ye(c, e.solar_forecast_value_field ?? "energy");
+    if (typeof x != "number" && typeof x != "string" || String(x).trim() === "") return o("invalid");
+    const w = Number(x);
     if (!Number.isFinite(w) || w < 0) return o("invalid");
-    const z = s === "Wh" ? w / 1e3 : s === "MWh" ? w * 1e3 : s === "W" ? w / 1e3 * i / 36e5 : s === "kW" ? w * i / 36e5 : w, _ = Math.max(f, t.start), m = Math.min($, t.end);
-    d.push({ start: _, end: m, kwh: z * (m - _) / i });
+    const E = s === "Wh" ? w / 1e3 : s === "MWh" ? w * 1e3 : s === "W" ? w / 1e3 * i / 36e5 : s === "kW" ? w * i / 36e5 : w, _ = Math.max(f, t.start), b = Math.min(m, t.end);
+    h.push({ start: _, end: b, kwh: E * (b - _) / i });
   }
-  d.sort((c, y) => c.start - y.start);
+  h.sort((c, y) => c.start - y.start);
   let l = t.start, p = 0;
   const u = [{ timestamp: l, kwh: 0 }];
-  for (const c of d) {
+  for (const c of h) {
     if (c.start < l) return o("invalid");
     if (c.start > l) return o("incomplete");
     if (p += c.kwh, !Number.isFinite(p)) return o("invalid");
@@ -624,7 +624,7 @@ function ot(r, e, t) {
   }
   return l !== t.end ? o("incomplete") : { status: "ok", points: u, totalKwh: p };
 }
-function Ve(r, e) {
+function je(r, e) {
   for (const t of r)
     for (let o = 0; o < t.length; o++) {
       const a = t[o];
@@ -764,7 +764,7 @@ const at = {
   "editor.helper.battery_positive_is_charging": "Turn this off if your integration reports charging as a negative value.",
   "editor.helper.grid_positive_is_export": "Turn this off if your integration reports grid export as a negative value.",
   "editor.error.required": "{field} is required."
-}, It = {
+}, Dt = {
   "editor.field.battery_color_by_soc_fill": "Batteriefüllung einfärben",
   "editor.field.battery_color_by_soc_percentage": "Ladeprozentwert einfärben",
   "editor.helper.battery_color_by_soc_fill": "Ladezustandsfarben auf die Batteriefüllung anwenden, wenn Farbe nach Ladezustand aktiviert ist. Standard: ein.",
@@ -894,9 +894,9 @@ const at = {
   "editor.helper.battery_positive_is_charging": "Deaktivieren, wenn deine Integration das Laden als negativen Wert meldet.",
   "editor.helper.grid_positive_is_export": "Deaktivieren, wenn deine Integration die Einspeisung als negativen Wert meldet.",
   "editor.error.required": "{field} ist erforderlich."
-}, Dt = {
+}, It = {
   en: at,
-  de: It
+  de: Dt
 };
 function Nt(r) {
   if (!r) return "en";
@@ -904,9 +904,9 @@ function Nt(r) {
   return e || "en";
 }
 function n(r, e, t) {
-  const o = Nt(e), a = Dt[o]?.[r] ?? at[r];
+  const o = Nt(e), a = It[o]?.[r] ?? at[r];
   return t ? Object.entries(t).reduce(
-    (i, [s, d]) => i.split(`{${s}}`).join(String(d)),
+    (i, [s, h]) => i.split(`{${s}}`).join(String(h)),
     a
   ) : a;
 }
@@ -1005,20 +1005,20 @@ function Ut(r) {
 function Bt(r) {
   return Rt.includes(r);
 }
-function L(r, e) {
+function T(r, e) {
   return n(`editor.field.${r}`, e);
 }
 function Vt(r, e) {
   return n(`editor.helper.${r}`, e);
 }
-function xe(r) {
+function $e(r) {
   return [
     ...r?.show_solar === !1 ? [] : ["solar"],
     "home",
     ...r?.show_battery === !1 ? [] : ["battery"]
   ];
 }
-function qt(r, e) {
+function jt(r, e) {
   const t = (o) => o.filter((a) => !(e?.show_solar === !1 && (a.name.startsWith("solar_") || a.name === "show_forecast_line" || a.title === n("editor.section.solar_forecast", r)) || e?.show_battery === !1 && a.name.startsWith("battery_"))).map((a) => a.schema ? { ...a, schema: t(a.schema) } : a);
   return {
     schema: t([
@@ -1120,7 +1120,7 @@ function qt(r, e) {
         ]
       }
     ]),
-    computeLabel: (o) => o.name && Ut(o.name) ? L(o.name, r) : void 0,
+    computeLabel: (o) => o.name && Ut(o.name) ? T(o.name, r) : void 0,
     computeHelper: (o) => o.name && Bt(o.name) ? Vt(o.name, r) : void 0,
     assertConfig: (o) => it(o, r)
   };
@@ -1129,22 +1129,22 @@ function it(r, e) {
   r = oe(r);
   for (const [t, o] of [["power_unit", ["W", "kW"]], ["energy_unit", ["Wh", "kWh"]]])
     if (!o.includes(r[t]))
-      throw new Error(n("editor.error.unit", e, { field: L(t, e) }));
+      throw new Error(n("editor.error.unit", e, { field: T(t, e) }));
   for (const t of ["show_solar", "show_battery", "show_card_shadow"])
-    if (typeof r[t] != "boolean") throw new Error(n("editor.error.boolean", e, { field: L(t, e) }));
+    if (typeof r[t] != "boolean") throw new Error(n("editor.error.boolean", e, { field: T(t, e) }));
   if (r.show_solar !== !1) {
     if (r.solar_forecast_today !== void 0 && (typeof r.solar_forecast_today != "string" || !/^sensor\.[a-z0-9_]+$/.test(r.solar_forecast_today)))
       throw new Error(n("editor.error.forecast_entity", e));
     if (!["daily", "hourly"].includes(r.solar_forecast_mode))
       throw new Error(n("editor.error.forecast_mode", e));
     for (const t of ["show_forecast_line", "solar_forecast_time_is_end"])
-      if (typeof r[t] != "boolean") throw new Error(n("editor.error.boolean", e, { field: L(t, e) }));
+      if (typeof r[t] != "boolean") throw new Error(n("editor.error.boolean", e, { field: T(t, e) }));
     if (r.solar_forecast_mode === "hourly") {
       for (const o of ["solar_forecast_attribute", "solar_forecast_time_field", "solar_forecast_value_field"])
         if (typeof r[o] != "string" || !/^[a-zA-Z0-9_]+(?:\.[a-zA-Z0-9_]+)*$/.test(r[o]))
-          throw new Error(n("editor.error.forecast_path", e, { field: L(o, e) }));
+          throw new Error(n("editor.error.forecast_path", e, { field: T(o, e) }));
       if (!["Wh", "kWh", "MWh", "W", "kW"].includes(r.solar_forecast_input_unit))
-        throw new Error(n("editor.error.unit", e, { field: L("solar_forecast_input_unit", e) }));
+        throw new Error(n("editor.error.unit", e, { field: T("solar_forecast_input_unit", e) }));
       const t = r.solar_forecast_interval_minutes;
       if (typeof t != "number" || !Number.isInteger(t) || t < 1 || t > 1440)
         throw new Error(n("editor.error.forecast_interval", e));
@@ -1153,7 +1153,7 @@ function it(r, e) {
   if (r.show_battery !== !1) {
     for (const s of ["battery_color_by_soc", "battery_color_by_soc_fill", "battery_color_by_soc_percentage"])
       if (typeof r[s] != "boolean")
-        throw new Error(n("editor.error.boolean", e, { field: L(s, e) }));
+        throw new Error(n("editor.error.boolean", e, { field: T(s, e) }));
     const t = r.battery_soc_warning, o = r.battery_soc_critical;
     if (typeof t != "number" || !Number.isFinite(t) || t < 0 || t > 100 || typeof o != "number" || !Number.isFinite(o) || o < 0 || o > 100 || o >= t)
       throw new Error(n("editor.error.soc_thresholds", e));
@@ -1169,11 +1169,11 @@ function it(r, e) {
     if (!(t === "solar_power" && r.show_solar === !1) && !(t.startsWith("battery_") && r.show_battery === !1) && (!r[t] || typeof r[t] != "string"))
       throw new Error(
         n("editor.error.required", e, {
-          field: L(t, e)
+          field: T(t, e)
         })
       );
 }
-function jt(r, e) {
+function qt(r, e) {
   return r.title !== void 0 ? r.title : n(r.show_solar === !1 ? r.show_battery === !1 ? "card.title_home" : "card.title_battery" : r.show_battery === !1 ? "card.title_solar" : "card.default_title", e);
 }
 function oe(r) {
@@ -1188,24 +1188,24 @@ function oe(r) {
     type: r.type || "custom:solar-battery-card"
   };
 }
-function Z(r, e, t) {
+function K(r, e, t) {
   return r ? Object.values(r.states).find((a) => {
     if (a.attributes.device_class !== e) return !1;
     const i = `${a.entity_id} ${a.attributes.friendly_name ?? ""}`.toLowerCase();
     return t.some((s) => i.includes(s));
   })?.entity_id ?? "" : "";
 }
-function Gt(r) {
+function Zt(r) {
   return oe({
     type: "custom:solar-battery-card",
-    battery_soc: Z(r, "battery", ["battery", "storage"]) || "sensor.battery_state_of_charge",
-    solar_power: Z(r, "power", ["solar", "pv"]) || "sensor.solar_power",
-    home_power: Z(r, "power", ["home", "house", "load"]) || "sensor.home_power",
-    battery_power: Z(r, "power", ["battery", "storage"]) || "sensor.battery_power",
-    grid_power: Z(r, "power", ["grid"]) || "sensor.grid_power"
+    battery_soc: K(r, "battery", ["battery", "storage"]) || "sensor.battery_state_of_charge",
+    solar_power: K(r, "power", ["solar", "pv"]) || "sensor.solar_power",
+    home_power: K(r, "power", ["home", "house", "load"]) || "sensor.home_power",
+    battery_power: K(r, "power", ["battery", "storage"]) || "sensor.battery_power",
+    grid_power: K(r, "power", ["grid"]) || "sensor.grid_power"
   });
 }
-const N = 64, Y = 416, F = 28, E = 162, de = class de extends R {
+const F = 64, Y = 416, W = 28, z = 162, he = class he extends U {
   constructor() {
     super(...arguments), this.history = [], this.historyFailed = !1;
   }
@@ -1219,7 +1219,7 @@ const N = 64, Y = 416, F = 28, E = 162, de = class de extends R {
     const a = e.currentTarget.getBoundingClientRect();
     if (!a.width) return;
     const i = (e.clientX - a.left) / a.width * 480;
-    this._selected = t + Math.min(1, Math.max(0, (i - N) / (Y - N))) * (o - t);
+    this._selected = t + Math.min(1, Math.max(0, (i - F) / (Y - F))) * (o - t);
   }
   navigate(e, t, o, a) {
     if (e.key === "Escape") {
@@ -1230,78 +1230,78 @@ const N = 64, Y = 416, F = 28, E = 162, de = class de extends R {
   }
   render() {
     if (!this.hass || !this.config) return g;
-    const e = this.config, t = this.hass.locale?.language ?? this.hass.language, o = this.hass.config?.time_zone, a = Date.now(), i = we(new Date(a), o), s = ot(S(this.hass, e.solar_forecast_today), e, i), d = xe(e), l = e.battery_positive_is_charging === !1 ? -1 : 1, p = {
+    const e = this.config, t = this.hass.locale?.language ?? this.hass.language, o = this.hass.config?.time_zone, a = Date.now(), i = xe(new Date(a), o), s = ot(S(this.hass, e.solar_forecast_today), e, i), h = $e(e), l = e.battery_positive_is_charging === !1 ? -1 : 1, p = {
       solar: I(S(this.hass, e.solar_power)),
       home: I(S(this.hass, e.home_power)),
       battery: I(S(this.hass, e.battery_power))
     };
     p.solar !== void 0 && (p.solar = Math.max(0, p.solar)), p.home !== void 0 && (p.home = Math.max(0, p.home)), p.battery !== void 0 && (p.battery *= l);
-    const u = this.history.filter((h) => h.timestamp >= i.start && h.timestamp <= a && h.timestamp < i.end).sort((h, b) => h.timestamp - b.timestamp), c = d.map((h) => ({ key: h, points: [
-      ...u.filter((b) => Number.isFinite(b[h])).map((b) => ({ timestamp: b.timestamp, kwh: b[h] * (h === "battery" ? l : 1) })),
-      ...p[h] === void 0 ? [] : [{ timestamp: a, kwh: p[h] }]
-    ] })), y = c.flatMap((h) => h.points.map((b) => b.kwh)), f = Math.min(0, ...y), $ = Math.max(0.1, ...y), k = Math.max(1, s.totalKwh ?? 0), w = (h) => N + (h - i.start) / (i.end - i.start) * (Y - N), z = (h) => E - (h - f) / ($ - f) * (E - F), _ = (h) => E - h / k * (E - F), m = (h, b) => h.map((j, se) => `${se ? "L" : "M"} ${w(j.timestamp)} ${b(j.kwh)}`).join(" "), A = this._selected !== void 0 && this._selected >= i.start && this._selected <= i.end ? this._selected : void 0, H = n(e.solar_forecast_mode === "hourly" ? "forecast.expected" : "forecast.target", t), ie = new Intl.DateTimeFormat(t, { timeZone: o, hour: "2-digit", minute: "2-digit", hourCycle: "h23" }), P = (h) => h === i.end ? "24:00" : ie.format(h);
-    return x`
+    const u = this.history.filter((d) => d.timestamp >= i.start && d.timestamp <= a && d.timestamp < i.end).sort((d, v) => d.timestamp - v.timestamp), c = h.map((d) => ({ key: d, points: [
+      ...u.filter((v) => Number.isFinite(v[d])).map((v) => ({ timestamp: v.timestamp, kwh: v[d] * (d === "battery" ? l : 1) })),
+      ...p[d] === void 0 ? [] : [{ timestamp: a, kwh: p[d] }]
+    ] })), y = c.flatMap((d) => d.points.map((v) => v.kwh)), f = Math.min(0, ...y), m = Math.max(0.1, ...y), x = Math.max(1, s.totalKwh ?? 0), w = (d) => F + (d - i.start) / (i.end - i.start) * (Y - F), E = (d) => z - (d - f) / (m - f) * (z - W), _ = (d) => z - d / x * (z - W), b = (d, v) => d.map((ie, se) => `${se ? "L" : "M"} ${w(ie.timestamp)} ${v(ie.kwh)}`).join(" "), A = this._selected !== void 0 && this._selected >= i.start && this._selected <= i.end ? this._selected : void 0, P = n(e.solar_forecast_mode === "hourly" ? "forecast.expected" : "forecast.target", t), C = new Intl.DateTimeFormat(t, { timeZone: o, hour: "2-digit", minute: "2-digit", hourCycle: "h23" }), L = (d) => d === i.end ? "24:00" : C.format(d);
+    return k`
       <section aria-label=${n("forecast.heading", t)}>
         <h2>${n("forecast.heading", t)}</h2>
         <div class="plot" role="group" tabindex="0" aria-label=${n("forecast.inspect", t)}
-          @keydown=${(h) => this.navigate(h, i.start, i.end, a)}
+          @keydown=${(d) => this.navigate(d, i.start, i.end, a)}
           @blur=${() => {
       this._selected = void 0;
     }}>
           <svg viewBox="0 0 480 195" preserveAspectRatio="none" role="img" aria-label=${n("forecast.aria", t)}
-            @pointerdown=${(h) => this.inspect(h, i.start, i.end)}
-            @pointermove=${(h) => this.inspect(h, i.start, i.end)}
-            @pointerleave=${(h) => {
-      h.pointerType === "mouse" && (this._selected = void 0);
+            @pointerdown=${(d) => this.inspect(d, i.start, i.end)}
+            @pointermove=${(d) => this.inspect(d, i.start, i.end)}
+            @pointerleave=${(d) => {
+      d.pointerType === "mouse" && (this._selected = void 0);
     }}
             @pointercancel=${() => {
       this._selected = void 0;
     }}>
-            <text x=${N} y="12">${e.power_unit ?? "kW"}</text>
+            <text x=${F} y="12">${e.power_unit ?? "kW"}</text>
             <text class="energy-axis" x=${Y} y="12" text-anchor="end">${e.energy_unit ?? "kWh"}</text>
-            ${[0, 0.5, 1].map((h) => C`
-              <line class="grid" x1=${N} x2=${Y} y1=${E - h * (E - F)} y2=${E - h * (E - F)}></line>
-              <text x=${N - 6} y=${E - h * (E - F) + 4} text-anchor="end">${Q(f + ($ - f) * h, e.power_unit, { locale: t }).replace(/\s*(kW|W)$/, "")}</text>
-              <text class="energy-axis" x=${Y + 6} y=${_(k * h) + 4}>${ce(k * h, e.energy_unit, t).replace(/\s*(kWh|Wh)$/, "")}</text>
+            ${[0, 0.5, 1].map((d) => H`
+              <line class="grid" x1=${F} x2=${Y} y1=${z - d * (z - W)} y2=${z - d * (z - W)}></line>
+              <text x=${F - 6} y=${z - d * (z - W) + 4} text-anchor="end">${Q(f + (m - f) * d, e.power_unit, { locale: t }).replace(/\s*(kW|W)$/, "")}</text>
+              <text class="energy-axis" x=${Y + 6} y=${_(x * d) + 4}>${de(x * d, e.energy_unit, t).replace(/\s*(kWh|Wh)$/, "")}</text>
             `)}
-            ${[0, 0.25, 0.5, 0.75, 1].map((h) => {
-      const b = i.start + h * (i.end - i.start);
-      return C`<text x=${w(b)} y="187" text-anchor=${h === 0 ? "start" : h === 1 ? "end" : "middle"}>${P(b)}</text>`;
+            ${[0, 0.25, 0.5, 0.75, 1].map((d) => {
+      const v = i.start + d * (i.end - i.start);
+      return H`<text x=${w(v)} y="187" text-anchor=${d === 0 ? "start" : d === 1 ? "end" : "middle"}>${L(v)}</text>`;
     })}
-            <line class="now" x1=${w(a)} x2=${w(a)} y1=${F} y2=${E}></line>
-            ${c.map(({ key: h, points: b }) => C`
-              <path class="line ${h}" d=${m(b, z)}></path>
-              ${b.length ? C`<circle class=${h} fill="currentColor" cx=${w(b.at(-1).timestamp)} cy=${z(b.at(-1).kwh)} r="3"></circle>` : g}
+            <line class="now" x1=${w(a)} x2=${w(a)} y1=${W} y2=${z}></line>
+            ${c.map(({ key: d, points: v }) => H`
+              <path class="line ${d}" d=${b(v, E)}></path>
+              ${v.length ? H`<circle class=${d} fill="currentColor" cx=${w(v.at(-1).timestamp)} cy=${E(v.at(-1).kwh)} r="3"></circle>` : g}
             `)}
-            ${s.points.length ? C`<path class="line prediction" d=${m(s.points, _)}></path>` : g}
-            ${A === void 0 ? g : C`<line class="selected" x1=${w(A)} x2=${w(A)} y1=${F} y2=${E}></line>`}
+            ${s.points.length ? H`<path class="line prediction" d=${b(s.points, _)}></path>` : g}
+            ${A === void 0 ? g : H`<line class="selected" x1=${w(A)} x2=${w(A)} y1=${W} y2=${z}></line>`}
           </svg>
         </div>
         <div class="legend">
-          ${d.map((h) => x`<span class=${h}><i></i>${n(`power.${h}`, t)}</span>`)}
-          <span class="prediction"><i></i>${H}</span>
+          ${h.map((d) => k`<span class=${d}><i></i>${n(`power.${d}`, t)}</span>`)}
+          <span class="prediction"><i></i>${P}</span>
         </div>
         <div class="inspection" aria-live="polite">
-          <span>${A === void 0 ? n("chart.axis_now", t) : P(A)}</span>
-          ${c.map(({ key: h, points: b }) => x`<span>${n(`power.${h}`, t)}: ${Q(A === void 0 ? p[h] : Ve([b], A), e.power_unit, { locale: t, signed: h === "battery" })}</span>`)}
-          <span>${A === void 0 && e.solar_forecast_mode === "hourly" ? n("energy.forecast_today", t) : H}: ${ce(A === void 0 ? s.totalKwh : Ve([s.points], A), e.energy_unit, t)}</span>
+          <span>${A === void 0 ? n("chart.axis_now", t) : L(A)}</span>
+          ${c.map(({ key: d, points: v }) => k`<span>${n(`power.${d}`, t)}: ${Q(A === void 0 ? p[d] : je([v], A), e.power_unit, { locale: t, signed: d === "battery" })}</span>`)}
+          <span>${A === void 0 && e.solar_forecast_mode === "hourly" ? n("energy.forecast_today", t) : P}: ${de(A === void 0 ? s.totalKwh : je([s.points], A), e.energy_unit, t)}</span>
         </div>
-        ${s.status === "ok" ? g : x`<p class="note">${n(
+        ${s.status === "ok" ? g : k`<p class="note">${n(
       s.status === "incomplete" ? "forecast.incomplete" : s.status === "invalid" ? "forecast.invalid" : "forecast.missing",
       t
     )}</p>`}
-        ${this.historyFailed ? x`<p class="note">${n("forecast.history_failed", t)}</p>` : g}
+        ${this.historyFailed ? k`<p class="note">${n("forecast.history_failed", t)}</p>` : g}
       </section>
     `;
   }
 };
-de.properties = {
+he.properties = {
   hass: { attribute: !1 },
   config: { attribute: !1 },
   history: { attribute: !1 },
   historyFailed: { type: Boolean },
   _selected: { state: !0 }
-}, de.styles = Ce`
+}, he.styles = ze`
     :host { display: block; color: var(--primary-text-color, #101521); --forecast-color: #168bba; }
     h2 { font-size: 14px; margin: 0 0 8px; }
     .plot { outline-offset: 3px; border-radius: 4px; }
@@ -1327,9 +1327,9 @@ de.properties = {
     .inspection { margin-top: 6px; overflow-wrap: anywhere; }
     .note { margin: 6px 0 0; font-size: 12px; line-height: 1.5; color: var(--secondary-text-color, #687286); }
   `;
-let $e = de;
-typeof customElements < "u" && !customElements.get("solar-forecast-chart") && customElements.define("solar-forecast-chart", $e);
-var Kt = "M16.67,4H15V2H9V4H7.33A1.33,1.33 0 0,0 6,5.33V20.66C6,21.4 6.6,22 7.33,22H16.66C17.4,22 18,21.4 18,20.67V5.33C18,4.6 17.4,4 16.67,4M11,20V14.5H9L13,7V12.5H15", Zt = "M12 3L2 12H5V20H19V12H22L12 3M11.5 18V14H9L12.5 7V11H15L11.5 18Z", Yt = "M11.45,2V5.55L15,3.77L11.45,2M10.45,8L8,10.46L11.75,11.71L10.45,8M2,11.45L3.77,15L5.55,11.45H2M10,2H2V10C2.57,10.17 3.17,10.25 3.77,10.25C7.35,10.26 10.26,7.35 10.27,3.75C10.26,3.16 10.17,2.57 10,2M17,22V16H14L19,7V13H22L17,22Z";
+let ke = he;
+typeof customElements < "u" && !customElements.get("solar-forecast-chart") && customElements.define("solar-forecast-chart", ke);
+var Gt = "M16.67,4H15V2H9V4H7.33A1.33,1.33 0 0,0 6,5.33V20.66C6,21.4 6.6,22 7.33,22H16.66C17.4,22 18,21.4 18,20.67V5.33C18,4.6 17.4,4 16.67,4M11,20V14.5H9L13,7V12.5H15", Kt = "M12 3L2 12H5V20H19V12H22L12 3M11.5 18V14H9L12.5 7V11H15L11.5 18Z", Yt = "M11.45,2V5.55L15,3.77L11.45,2M10.45,8L8,10.46L11.75,11.71L10.45,8M2,11.45L3.77,15L5.55,11.45H2M10,2H2V10C2.57,10.17 3.17,10.25 3.77,10.25C7.35,10.26 10.26,7.35 10.27,3.75C10.26,3.16 10.17,2.57 10,2M17,22V16H14L19,7V13H22L17,22Z";
 function Xt(r, e = 20, t = 10) {
   if (!(r === void 0 || !Number.isFinite(r) || r < 0 || r > 100))
     return r < t ? "critical" : r < e ? "warning" : "normal";
@@ -1349,25 +1349,33 @@ function Qt(r, e, t, o = 0, a = /* @__PURE__ */ new Date()) {
   if (e <= 0.05 && i.aboveReserveKwh === 0) return { kind: "at_reserve" };
   const s = e > 0.05 ? "full" : e < -0.05 ? "reserve" : void 0;
   if (!s) return;
-  const d = s === "full" ? i.toFullKwh : i.aboveReserveKwh;
-  if (d <= 0) return;
-  const l = new Date(a.getTime() + d / Math.abs(e) * 36e5);
+  const h = s === "full" ? i.toFullKwh : i.aboveReserveKwh;
+  if (h <= 0) return;
+  const l = new Date(a.getTime() + h / Math.abs(e) * 36e5);
   return Number.isFinite(l.getTime()) ? { kind: s, time: l } : void 0;
 }
-function qe(r, e, t = /* @__PURE__ */ new Date(), o, a = !1) {
-  const i = new Intl.DateTimeFormat("en-CA", { timeZone: o, year: "numeric", month: "2-digit", day: "2-digit" }), s = i.format(r) !== i.format(t), d = new Intl.DateTimeFormat("en", { timeZone: o, year: "numeric" }), l = d.format(r) !== d.format(t);
-  return new Intl.DateTimeFormat(e, {
-    timeZone: o,
+function ne(r, e, t = /* @__PURE__ */ new Date(), o, a = !1, i) {
+  const s = i?.time_zone === "local" ? void 0 : o, h = i?.date_format === "system" ? void 0 : e, l = i?.time_format === "system" ? void 0 : e, p = i?.time_format === "24" ? "h23" : i?.time_format === "12" ? "h12" : void 0, u = new Intl.DateTimeFormat(l, {
+    timeZone: s,
     hour: "numeric",
     minute: "2-digit",
-    ...s ? {
-      year: !a || l ? "numeric" : void 0,
-      month: a ? "2-digit" : "short",
-      day: a ? "2-digit" : "numeric"
-    } : {}
-  }).format(r);
+    ...p ? { hourCycle: p } : {}
+  }).format(r), c = new Intl.DateTimeFormat("en-CA", { timeZone: s, year: "numeric", month: "2-digit", day: "2-digit" });
+  if (c.format(r) === c.format(t)) return u;
+  const y = new Intl.DateTimeFormat("en", { timeZone: s, year: "numeric" }), f = !a || y.format(r) !== y.format(t), m = i?.date_format, x = m === "DMY" || m === "MDY" || m === "YMD", w = new Intl.DateTimeFormat(h, {
+    timeZone: s,
+    ...f ? { year: "numeric" } : {},
+    month: a || x ? "2-digit" : "short",
+    day: a || x ? "2-digit" : "numeric"
+  });
+  let E = w.format(r);
+  if (x) {
+    const _ = w.formatToParts(r), b = Object.fromEntries(_.map((C) => [C.type, C.value])), A = _.find((C) => C.type === "literal")?.value ?? "/";
+    E = (m === "DMY" ? ["day", "month", "year"] : m === "MDY" ? ["month", "day", "year"] : ["year", "month", "day"]).filter((C) => C !== "year" || f).map((C) => b[C]).join(A);
+  }
+  return `${E}, ${u}`;
 }
-const er = Ce`
+const er = ze`
   :host {
     display: block;
     min-width: 0;
@@ -2086,19 +2094,19 @@ async function tr() {
   if (await (await (await window.loadCardHelpers?.())?.createCardElement({ type: "button" }))?.constructor?.getConfigElement?.(), !customElements.get("ha-form"))
     throw new Error("Home Assistant's form editor is unavailable.");
 }
-const he = class he extends R {
+const pe = class pe extends U {
   setConfig(e) {
     this.getLocalizedForm().assertConfig(e), this._config = oe(e), this._error = void 0;
   }
   getLocalizedForm() {
     const e = this.hass?.locale?.language ?? this.hass?.language;
-    return qt(e, this._config);
+    return jt(e, this._config);
   }
   render() {
     if (!this.hass || !this._config) return g;
     const e = this.getLocalizedForm();
-    return x`
-      ${this._error ? x`<p role="alert">${this._error}</p>` : g}
+    return k`
+      ${this._error ? k`<p role="alert">${this._error}</p>` : g}
       <ha-form
         .hass=${this.hass}
         .data=${this._config}
@@ -2128,11 +2136,11 @@ const he = class he extends R {
     );
   }
 };
-he.properties = {
+pe.properties = {
   hass: { attribute: !1 },
   _config: { state: !0 },
   _error: { state: !0 }
-}, he.styles = Ce`
+}, pe.styles = ze`
     :host {
       display: block;
     }
@@ -2140,7 +2148,7 @@ he.properties = {
       color: var(--error-color, #db4437);
     }
   `;
-let ke = he;
+let Ae = pe;
 function rr(r, e, t, o) {
   if (o <= 1 || t <= 0) return 0;
   const a = Math.min(1, Math.max(0, (r - e) / t));
@@ -2150,21 +2158,21 @@ function or(r, e) {
   return e <= 1 ? 0 : Math.min(e - 1, Math.max(0, r)) / (e - 1) * 100;
 }
 function ar(r, e, t, o, a = 166, i = 88, s = 14) {
-  const d = Math.min(t, Math.max(0, r)), l = Math.min(
+  const h = Math.min(t, Math.max(0, r)), l = Math.min(
     Math.max(4, o - i - 4),
     Math.max(4, e - i / 2)
   );
   return {
-    x: d,
+    x: h,
     top: l,
-    placement: d + s + a > t ? "place-left" : "place-right"
+    placement: h + s + a > t ? "place-left" : "place-right"
   };
 }
-const ir = 24, je = 24;
-function ye(r, e) {
+const ir = 24, qe = 24;
+function me(r, e) {
   return e ? r.find((t) => t.some((o) => o.entity_id === e)) ?? [] : [];
 }
-function Ge(r, e) {
+function Ze(r, e) {
   return r ? I({
     ...r,
     attributes: {
@@ -2173,7 +2181,7 @@ function Ge(r, e) {
     }
   }) ?? 0 : 0;
 }
-function me(r, e, t) {
+function be(r, e, t) {
   if (r.length === 0) return 0;
   let o = r[0], a = r.at(-1) ?? r[0];
   for (const u of r) {
@@ -2183,55 +2191,55 @@ function me(r, e, t) {
       break;
     }
   }
-  const i = Date.parse(o.last_changed ?? o.last_updated ?? ""), s = Date.parse(a.last_changed ?? a.last_updated ?? ""), d = Ge(o, t), l = Ge(a, t);
+  const i = Date.parse(o.last_changed ?? o.last_updated ?? ""), s = Date.parse(a.last_changed ?? a.last_updated ?? ""), h = Ze(o, t), l = Ze(a, t);
   if (!Number.isFinite(i) || !Number.isFinite(s) || i === s)
-    return d;
+    return h;
   const p = Math.min(
     1,
     Math.max(0, (e - i) / (s - i))
   );
-  return d + (l - d) * p;
+  return h + (l - h) * p;
 }
 async function sr(r, e, t = /* @__PURE__ */ new Date(), o = new Date(t.getTime() - ir * 60 * 60 * 1e3)) {
-  const a = t, i = [e.solar, e.home, e.battery].filter((c) => !!c), s = `history/period/${encodeURIComponent(o.toISOString())}?end_time=${encodeURIComponent(a.toISOString())}&filter_entity_id=${encodeURIComponent(i.join(","))}&minimal_response&no_attributes&significant_changes_only=0`, d = await r.callApi("GET", s), l = ye(d, e.solar), p = ye(d, e.home), u = ye(d, e.battery);
-  return !l.length && !p.length && !u.length ? [] : Array.from({ length: je }, (c, y) => {
-    const f = o.getTime() + y / (je - 1) * (a.getTime() - o.getTime());
+  const a = t, i = [e.solar, e.home, e.battery].filter((c) => !!c), s = `history/period/${encodeURIComponent(o.toISOString())}?end_time=${encodeURIComponent(a.toISOString())}&filter_entity_id=${encodeURIComponent(i.join(","))}&minimal_response&no_attributes&significant_changes_only=0`, h = await r.callApi("GET", s), l = me(h, e.solar), p = me(h, e.home), u = me(h, e.battery);
+  return !l.length && !p.length && !u.length ? [] : Array.from({ length: qe }, (c, y) => {
+    const f = o.getTime() + y / (qe - 1) * (a.getTime() - o.getTime());
     return {
       timestamp: f,
-      solar: Math.max(0, me(l, f, e.solar ? r.states[e.solar] : void 0)),
-      home: Math.max(0, me(p, f, r.states[e.home])),
-      battery: me(u, f, e.battery ? r.states[e.battery] : void 0)
+      solar: Math.max(0, be(l, f, e.solar ? r.states[e.solar] : void 0)),
+      home: Math.max(0, be(p, f, r.states[e.home])),
+      battery: be(u, f, e.battery ? r.states[e.battery] : void 0)
     };
   });
 }
-const T = 480, W = 126, nr = 300 * 1e3;
-function be(r, e, t) {
+const M = 480, O = 126, nr = 300 * 1e3;
+function ve(r, e, t) {
   return Math.min(t, Math.max(e, r));
 }
-function Ke(r, e, t, o) {
+function Ge(r, e, t, o) {
   if (r.length === 0) return [];
   const a = Math.max(0.1, o - t);
   return r.map((i, s) => [
-    s / Math.max(1, r.length - 1) * T,
-    4 + (o - i[e]) / a * (W - 8)
+    s / Math.max(1, r.length - 1) * M,
+    4 + (o - i[e]) / a * (O - 8)
   ]);
 }
 function lr(r) {
-  return r.length === 0 ? "" : r.length === 1 ? `M 0 ${r[0][1]} L ${T} ${r[0][1]}` : r.slice(1).reduce((e, [t, o], a) => {
-    const [i, s] = r[a], d = (i + t) / 2;
-    return `${e} C ${d} ${s}, ${d} ${o}, ${t} ${o}`;
+  return r.length === 0 ? "" : r.length === 1 ? `M 0 ${r[0][1]} L ${M} ${r[0][1]}` : r.slice(1).reduce((e, [t, o], a) => {
+    const [i, s] = r[a], h = (i + t) / 2;
+    return `${e} C ${h} ${s}, ${h} ${o}, ${t} ${o}`;
   }, `M ${r[0][0]} ${r[0][1]}`);
 }
 function cr(r, e, t, o = Date.now()) {
   const a = [0, 0.02, 0.08, 0.28, 0.58, 0.86, 1, 0.93, 0.7, 0.32, 0.08], i = [0.58, 0.59, 0.6, 0.68, 0.76, 0.78, 0.92, 0.88, 1, 0.98, 1.04], s = [0.25, 0.25, 0.27, 0.38, 0.58, 0.78, 1, 0.96, 0.7, 0.36, 0.2];
-  return a.map((d, l) => ({
+  return a.map((h, l) => ({
     timestamp: o - (a.length - 1 - l) * 2.4 * 60 * 60 * 1e3,
-    solar: d * Math.max(r, 0.1),
+    solar: h * Math.max(r, 0.1),
     home: i[l] * Math.max(e, 0.1),
     battery: s[l] * t
   }));
 }
-const pe = class pe extends R {
+const ue = class ue extends U {
   constructor() {
     super(...arguments), this._history = [], this._historyLoading = !1, this._historyFailed = !1, this._lastHistoryKey = "", this._lastHistoryFetch = 0, this._historyRequest = 0;
   }
@@ -2247,7 +2255,7 @@ const pe = class pe extends R {
     return await tr(), document.createElement("solar-battery-card-editor");
   }
   static getStubConfig(e) {
-    return Gt(e);
+    return Zt(e);
   }
   setConfig(e) {
     it(e), this._config = oe({ ...e });
@@ -2273,7 +2281,7 @@ const pe = class pe extends R {
       this._historyRequest++, this._historyLoading = !1, this._lastHistoryFetch = 0;
       return;
     }
-    const o = Date.now(), a = e.show_solar !== !1 && e.show_forecast_line ? we(new Date(o), t.config?.time_zone).start : void 0, i = {
+    const o = Date.now(), a = e.show_solar !== !1 && e.show_forecast_line ? xe(new Date(o), t.config?.time_zone).start : void 0, i = {
       solar: e.show_solar === !1 ? void 0 : e.solar_power,
       home: e.home_power,
       battery: e.show_battery === !1 ? void 0 : e.battery_power
@@ -2281,15 +2289,15 @@ const pe = class pe extends R {
     if (s === this._lastHistoryKey && (this._historyLoading || o - this._lastHistoryFetch < nr))
       return;
     s !== this._lastHistoryKey && (this._history = []);
-    const d = ++this._historyRequest;
+    const h = ++this._historyRequest;
     this._historyLoading = !0, this._historyFailed = !1, this._lastHistoryKey = s, this._lastHistoryFetch = o;
     try {
       const l = await sr(t, i, new Date(o), a === void 0 ? void 0 : new Date(a));
-      d === this._historyRequest && (this._history = l);
+      h === this._historyRequest && (this._history = l);
     } catch {
-      d === this._historyRequest && (this._history = [], this._historyFailed = !0);
+      h === this._historyRequest && (this._history = [], this._historyFailed = !0);
     } finally {
-      d === this._historyRequest && (this._historyLoading = !1);
+      h === this._historyRequest && (this._historyLoading = !1);
     }
   }
   _inspectChart(e, t) {
@@ -2322,27 +2330,27 @@ const pe = class pe extends R {
     if (!["ArrowLeft", "ArrowRight", "Home", "End"].includes(e.key)) return;
     e.preventDefault();
     const o = this._activeChartIndex ?? t - 1;
-    this._activeChartIndex = e.key === "Home" ? 0 : e.key === "End" ? t - 1 : be(o + (e.key === "ArrowLeft" ? -1 : 1), 0, t - 1);
+    this._activeChartIndex = e.key === "Home" ? 0 : e.key === "End" ? t - 1 : ve(o + (e.key === "ArrowLeft" ? -1 : 1), 0, t - 1);
   }
   _renderChart(e, t) {
-    const o = xe(this._config), a = e.flatMap((_) => o.map((m) => _[m])), i = Math.min(0, ...a), s = Math.max(
+    const o = $e(this._config), a = e.flatMap((_) => o.map((b) => _[b])), i = Math.min(0, ...a), s = Math.max(
       0.1,
       ...a
-    ), d = Math.max(0.1, s - i), l = 4 + s / d * (W - 8), p = o.map((_) => {
-      const m = Ke(e, _, i, s);
+    ), h = Math.max(0.1, s - i), l = 4 + s / h * (O - 8), p = o.map((_) => {
+      const b = Ge(e, _, i, s);
       return {
         key: _,
-        path: lr(m),
-        end: m.at(-1) ?? [T, W]
+        path: lr(b),
+        end: b.at(-1) ?? [M, O]
       };
-    }), u = this._activeChartIndex === void 0 ? void 0 : be(this._activeChartIndex, 0, e.length - 1), c = u === void 0 ? void 0 : e[u], y = u === void 0 ? void 0 : u / Math.max(1, e.length - 1) * T, f = u === void 0 ? void 0 : or(u, e.length), $ = u === void 0 ? [] : o.map((_) => ({
+    }), u = this._activeChartIndex === void 0 ? void 0 : ve(this._activeChartIndex, 0, e.length - 1), c = u === void 0 ? void 0 : e[u], y = u === void 0 ? void 0 : u / Math.max(1, e.length - 1) * M, f = u === void 0 ? void 0 : or(u, e.length), m = u === void 0 ? [] : o.map((_) => ({
       key: _,
-      coordinate: Ke(e, _, i, s)[u]
-    })), k = this._chartPointer?.placement ?? (f !== void 0 && f > 64 ? "place-left" : "place-right"), w = this._chartPointer ? `left: ${this._chartPointer.x}px; top: ${this._chartPointer.top}px` : `left: ${f ?? 0}%`, z = c ? new Intl.DateTimeFormat(t, {
+      coordinate: Ge(e, _, i, s)[u]
+    })), x = this._chartPointer?.placement ?? (f !== void 0 && f > 64 ? "place-left" : "place-right"), w = this._chartPointer ? `left: ${this._chartPointer.x}px; top: ${this._chartPointer.top}px` : `left: ${f ?? 0}%`, E = c ? new Intl.DateTimeFormat(t, {
       hour: "numeric",
       minute: "2-digit"
     }).format(c.timestamp) : "";
-    return x`
+    return k`
       <div
         class="chart-wrap"
         role="group"
@@ -2356,59 +2364,59 @@ const pe = class pe extends R {
         @blur=${this._clearChartInspection}
       >
         <svg
-          viewBox="0 0 ${T} ${W}"
+          viewBox="0 0 ${M} ${O}"
           role="img"
           aria-label=${n("chart.svg_aria", t)}
           preserveAspectRatio="none"
         >
           ${[0, 1, 2, 3].map((_) => {
-      const m = _ / 3 * W;
-      return C`<line class="grid-line" x1="0" y1=${m} x2=${T} y2=${m}></line>`;
+      const b = _ / 3 * O;
+      return H`<line class="grid-line" x1="0" y1=${b} x2=${M} y2=${b}></line>`;
     })}
           ${[0, 1, 2, 3, 4].map((_) => {
-      const m = _ / 4 * T;
-      return C`<line class="grid-line" x1=${m} y1="0" x2=${m} y2=${W}></line>`;
+      const b = _ / 4 * M;
+      return H`<line class="grid-line" x1=${b} y1="0" x2=${b} y2=${O}></line>`;
     })}
           <line
             class="zero-line"
             x1="0"
             y1=${l}
-            x2=${T}
+            x2=${M}
             y2=${l}
           ></line>
           ${p.map(
-      ({ key: _, path: m, end: A }) => C`
-              <path class="chart-line ${_}" d=${m}></path>
+      ({ key: _, path: b, end: A }) => H`
+              <path class="chart-line ${_}" d=${b}></path>
               <circle class="end-dot ${_}" cx=${A[0]} cy=${A[1]} r="4.5"></circle>
             `
     )}
-          ${y === void 0 ? g : C`
+          ${y === void 0 ? g : H`
                 <line
                   class="inspection-line"
                   x1=${y}
                   y1="0"
                   x2=${y}
-                  y2=${W}
+                  y2=${O}
                 ></line>
-                ${$.map(
-      ({ key: _, coordinate: m }) => C`
+                ${m.map(
+      ({ key: _, coordinate: b }) => H`
                     <circle
                       class="inspection-dot ${_}"
-                      cx=${m[0]}
-                      cy=${m[1]}
+                      cx=${b[0]}
+                      cy=${b[1]}
                       r="5"
                     ></circle>
                   `
     )}
               `}
         </svg>
-        ${c && f !== void 0 ? x`
+        ${c && f !== void 0 ? k`
               <div
-                class="chart-tooltip ${k}"
+                class="chart-tooltip ${x}"
                 style=${w}
                 aria-live="polite"
               >
-                <time>${z}</time>
+                <time>${E}</time>
                 ${[
       { key: "solar", label: n("power.solar", t), value: c.solar, signed: !1 },
       { key: "home", label: n("power.home", t), value: c.home, signed: !1 },
@@ -2419,7 +2427,7 @@ const pe = class pe extends R {
         signed: !0
       }
     ].filter((_) => o.includes(_.key)).map(
-      (_) => x`
+      (_) => k`
                     <div class="tooltip-item ${_.key}">
                       <span><i></i>${_.label}</span>
                       <strong>
@@ -2439,35 +2447,37 @@ const pe = class pe extends R {
   render() {
     const e = this._config;
     if (!e) return g;
-    const t = e.show_solar !== !1, o = e.show_battery !== !1, a = (v) => (v !== "solar" || t) && (v !== "battery" || o), i = this.hass, s = i?.locale?.language ?? i?.language, d = Le(S(i, o ? e.battery_soc : void 0)), l = be(
-      d ?? 0,
+    const t = e.show_solar !== !1, o = e.show_battery !== !1, a = ($) => ($ !== "solar" || t) && ($ !== "battery" || o), i = this.hass, s = i?.locale?.language ?? i?.language, h = Te(S(i, o ? e.battery_soc : void 0)), l = ve(
+      h ?? 0,
       0,
       100
-    ), p = Math.max(0, I(S(i, t ? e.solar_power : void 0)) ?? 0), u = Math.max(0, I(S(i, e.home_power)) ?? 0), c = I(S(i, o ? e.battery_power : void 0)), y = c ?? 0, f = I(S(i, e.grid_power)), $ = e.battery_positive_is_charging === !1 ? -1 : 1, k = $ * y, w = f === void 0 ? void 0 : (e.grid_positive_is_export === !1 ? -1 : 1) * f, z = Math.max(0, w ?? 0), _ = Math.max(0, -(w ?? 0)), m = n(
-      z > 0 ? "power.export" : _ > 0 ? "power.import" : "power.grid",
+    ), p = Math.max(0, I(S(i, t ? e.solar_power : void 0)) ?? 0), u = Math.max(0, I(S(i, e.home_power)) ?? 0), c = I(S(i, o ? e.battery_power : void 0)), y = c ?? 0, f = I(S(i, e.grid_power)), m = e.battery_positive_is_charging === !1 ? -1 : 1, x = m * y, w = f === void 0 ? void 0 : (e.grid_positive_is_export === !1 ? -1 : 1) * f, E = Math.max(0, w ?? 0), _ = Math.max(0, -(w ?? 0)), b = n(
+      E > 0 ? "power.export" : _ > 0 ? "power.import" : "power.grid",
       s
-    ), A = w === void 0 ? void 0 : z + _, H = k > 0.05 ? "charging" : k < -0.05 ? "discharging" : "idle", ie = n(H === "charging" ? "status.charging" : H === "discharging" ? "status.discharging" : "status.idle", s), P = /* @__PURE__ */ new Date(), h = e.battery_total_capacity === void 0 ? void 0 : Qt(
-      d,
-      c === void 0 ? void 0 : $ * c,
+    ), A = w === void 0 ? void 0 : E + _, P = x > 0.05 ? "charging" : x < -0.05 ? "discharging" : "idle", C = n(P === "charging" ? "status.charging" : P === "discharging" ? "status.discharging" : "status.idle", s), L = /* @__PURE__ */ new Date(), d = e.battery_total_capacity === void 0 ? void 0 : Qt(
+      h,
+      c === void 0 ? void 0 : m * c,
       e.battery_total_capacity,
       e.battery_lower_soc,
-      P
-    ), b = e.battery_total_capacity !== void 0 ? void 0 : Lt(
+      L
+    ), v = e.battery_total_capacity !== void 0 ? void 0 : Lt(
       l,
-      Math.max(0, k),
+      Math.max(0, x),
       e.battery_capacity,
-      P
-    ), j = new Intl.DateTimeFormat(s, {
+      L
+    ), ie = new Intl.DateTimeFormat(s, {
       hour: "numeric",
       minute: "2-digit"
-    }), se = h?.kind === "at_reserve" ? n("battery.at_reserve", s) : h ? n(h.kind === "full" ? "battery.full_by" : "battery.reserve_by", s, {
-      time: qe(h.time, s, P, i?.config?.time_zone)
-    }) : b ? n("battery.full_by", s, { time: j.format(b) }) : H === "charging" ? n("battery.charging_now", s) : ie, st = h && "time" in h ? n(h.kind === "full" ? "battery.full_by" : "battery.reserve_by_short", s, {
-      time: qe(h.time, s, P, i?.config?.time_zone, !0)
-    }) : se, nt = this._history.length > 1 ? this._history.map((v) => ({
-      ...v,
-      battery: $ * v.battery
-    })) : cr(p, u, k), lt = [
+    }), se = d?.kind === "at_reserve" ? n("battery.at_reserve", s) : d ? n(d.kind === "full" ? "battery.full_by" : "battery.reserve_by", s, {
+      time: ne(d.time, s, L, i?.config?.time_zone, !1, i?.locale)
+    }) : v ? n("battery.full_by", s, { time: ne(v, s, L, i?.config?.time_zone, !1, i?.locale) }) : P === "charging" ? n("battery.charging_now", s) : C, st = d && "time" in d ? n(d.kind === "full" ? "battery.full_by" : "battery.reserve_by_short", s, {
+      time: ne(d.time, s, L, i?.config?.time_zone, !0, i?.locale)
+    }) : v ? n("battery.full_by", s, {
+      time: ne(v, s, L, i?.config?.time_zone, !0, i?.locale)
+    }) : se, nt = this._history.length > 1 ? this._history.map(($) => ({
+      ...$,
+      battery: m * $.battery
+    })) : cr(p, u, x), lt = [
       {
         label: n("energy.generated", s),
         value: X(S(i, e.solar_energy_today)),
@@ -2488,17 +2498,17 @@ const pe = class pe extends R {
         value: X(S(i, e.export_energy_today)),
         tone: "export"
       }
-    ].filter((v) => a(v.tone)), ct = !t || !o ? n("footer.overview", s) : p >= u && k > 0.05 && z > 0.05 ? n("footer.solar_home_battery_export", s) : p >= u && k > 0.05 ? n("footer.solar_home_battery", s) : p >= u ? n("footer.solar_home", s) : n("footer.drawing", s);
-    return x`
+    ].filter(($) => a($.tone)), ct = !t || !o ? n("footer.overview", s) : p >= u && x > 0.05 && E > 0.05 ? n("footer.solar_home_battery_export", s) : p >= u && x > 0.05 ? n("footer.solar_home_battery", s) : p >= u ? n("footer.solar_home", s) : n("footer.drawing", s);
+    return k`
       <ha-card class=${e.show_card_shadow === !1 ? "no-shadow" : ""}>
         <div class="card">
           <header class="header">
             <div class="title-group">
               <div class="icon-tile" aria-hidden="true">
-                <svg viewBox="0 0 24 24"><path d=${o ? Kt : t ? Yt : Zt}></path></svg>
+                <svg viewBox="0 0 24 24"><path d=${o ? Gt : t ? Yt : Kt}></path></svg>
               </div>
               <div>
-                <h1>${jt(e, s)}</h1>
+                <h1>${qt(e, s)}</h1>
                 <p class="subtitle">
                   ${n(o ? "card.subtitle" : "card.subtitle_power", s)}
                   <span aria-hidden="true">·</span>
@@ -2506,13 +2516,13 @@ const pe = class pe extends R {
                 </p>
               </div>
             </div>
-            ${o ? x`<div class="status ${H}">
+            ${o ? k`<div class="status ${P}">
               <span class="dot"></span>
-              ${ie}
+              ${C}
             </div>` : g}
           </header>
 
-          ${o ? x`<section class="battery-hero" data-color-fill=${e.battery_color_by_soc_fill !== !1} data-color-percentage=${e.battery_color_by_soc_percentage !== !1} data-charge-level=${e.battery_color_by_soc ? Xt(d, e.battery_soc_warning, e.battery_soc_critical) ?? "unknown" : "off"} aria-label=${n("battery.aria_status", s)}>
+          ${o ? k`<section class="battery-hero" data-color-fill=${e.battery_color_by_soc_fill !== !1} data-color-percentage=${e.battery_color_by_soc_percentage !== !1} data-charge-level=${e.battery_color_by_soc ? Xt(h, e.battery_soc_warning, e.battery_soc_critical) ?? "unknown" : "off"} aria-label=${n("battery.aria_status", s)}>
             <div>
               <div class="percentage">${Math.round(l)}<span>%</span></div>
             </div>
@@ -2533,10 +2543,10 @@ const pe = class pe extends R {
             </strong>
             <div class="charge-line">
               <span>
-                ${n(H === "charging" ? "battery.charging" : H === "discharging" ? "battery.supplying" : "battery.idle", s)}
+                ${n(P === "charging" ? "battery.charging" : P === "discharging" ? "battery.supplying" : "battery.idle", s)}
               </span>
               <strong>
-                ${Q(k, e.power_unit, {
+                ${Q(x, e.power_unit, {
       signed: !0,
       locale: s
     })}
@@ -2548,15 +2558,15 @@ const pe = class pe extends R {
             ${[
       { label: n("power.solar", s), value: p, tone: "solar", signed: !1 },
       { label: n("power.home", s), value: u, tone: "home", signed: !1 },
-      { label: n("power.battery", s), value: k, tone: "battery", signed: !0 },
-      { label: m, value: A, tone: "export", signed: !1 }
-    ].filter((v) => a(v.tone)).map(
-      (v) => x`
-                <div class="power-stat ${v.tone}">
-                  <span>${v.label}</span>
+      { label: n("power.battery", s), value: x, tone: "battery", signed: !0 },
+      { label: b, value: A, tone: "export", signed: !1 }
+    ].filter(($) => a($.tone)).map(
+      ($) => k`
+                <div class="power-stat ${$.tone}">
+                  <span>${$.label}</span>
                   <strong>
-                    ${Q(v.value, this._config?.power_unit, {
-        signed: v.signed,
+                    ${Q($.value, this._config?.power_unit, {
+        signed: $.signed,
         locale: s
       })}
                   </strong>
@@ -2565,15 +2575,15 @@ const pe = class pe extends R {
     )}
           </section>
 
-          ${e.show_power_chart === !1 ? g : t && e.show_forecast_line ? x`
+          ${e.show_power_chart === !1 ? g : t && e.show_forecast_line ? k`
                 <section class="chart-section">
                   <solar-forecast-chart .hass=${i} .config=${e} .history=${this._history} .historyFailed=${this._historyFailed}></solar-forecast-chart>
                 </section>
-              ` : x`
+              ` : k`
                 <section class="chart-section">
                   <div class="section-heading">
                     <h2>${n("chart.heading", s)}</h2>
-                    <time>${j.format(/* @__PURE__ */ new Date())}</time>
+                    <time>${ie.format(/* @__PURE__ */ new Date())}</time>
                   </div>
                   ${this._renderChart(nt, s)}
                   <div class="chart-axis" aria-hidden="true">
@@ -2584,22 +2594,22 @@ const pe = class pe extends R {
                     <span>${n("chart.axis_now", s)}</span>
                   </div>
                   <div class="legend" aria-label=${n("chart.legend_aria", s)}>
-                    ${xe(e).map((v) => x`<span class=${v}><i></i>${n(`power.${v}`, s)}</span>`)}
+                    ${$e(e).map(($) => k`<span class=${$}><i></i>${n(`power.${$}`, s)}</span>`)}
                   </div>
-                  ${this._historyFailed ? x`<p class="history-note">${n("chart.history_unavailable", s)}</p>` : g}
+                  ${this._historyFailed ? k`<p class="history-note">${n("chart.history_unavailable", s)}</p>` : g}
                 </section>
               `}
 
           <section class="energy-stats" aria-label=${n("energy.aria", s)}>
             ${lt.map(
-      (v) => x`
-                <div class="energy-stat ${v.tone}">
+      ($) => k`
+                <div class="energy-stat ${$.tone}">
                   <i aria-hidden="true"></i>
                   <div>
-                    <span>${v.label}</span>
-                    <strong>${ce(v.value, e.energy_unit, s)}</strong>
-                    ${v.tone === "solar" && e.solar_forecast_today ? x`<span class="solar-forecast">${n("energy.forecast_today", s)}
-                          ${ce(ot(S(i, e.solar_forecast_today), e, we(P, i?.config?.time_zone)).totalKwh, e.energy_unit, s)}</span>` : g}
+                    <span>${$.label}</span>
+                    <strong>${de($.value, e.energy_unit, s)}</strong>
+                    ${$.tone === "solar" && e.solar_forecast_today ? k`<span class="solar-forecast">${n("energy.forecast_today", s)}
+                          ${de(ot(S(i, e.solar_forecast_today), e, xe(L, i?.config?.time_zone)).totalKwh, e.energy_unit, s)}</span>` : g}
                   </div>
                 </div>
               `
@@ -2615,7 +2625,7 @@ const pe = class pe extends R {
     `;
   }
 };
-pe.properties = {
+ue.properties = {
   hass: { attribute: !1 },
   _config: { state: !0 },
   _history: { state: !0 },
@@ -2623,9 +2633,9 @@ pe.properties = {
   _historyFailed: { state: !0 },
   _activeChartIndex: { state: !0 },
   _chartPointer: { state: !0 }
-}, pe.styles = er;
-let Ae = pe;
-typeof customElements < "u" && (customElements.get("solar-battery-card-editor") || customElements.define("solar-battery-card-editor", ke), customElements.get("solar-battery-card") || customElements.define("solar-battery-card", Ae));
+}, ue.styles = er;
+let Se = ue;
+typeof customElements < "u" && (customElements.get("solar-battery-card-editor") || customElements.define("solar-battery-card-editor", Ae), customElements.get("solar-battery-card") || customElements.define("solar-battery-card", Se));
 typeof window < "u" && (window.customCards = window.customCards || [], window.customCards.some((r) => r.type === "solar-battery-card") || window.customCards.push({
   type: "solar-battery-card",
   name: "Solar & Battery Card",
@@ -2633,6 +2643,6 @@ typeof window < "u" && (window.customCards = window.customCards || [], window.cu
   description: "A battery-first solar, power and daily energy overview."
 }));
 export {
-  Ae as SolarBatteryCard
+  Se as SolarBatteryCard
 };
 //# sourceMappingURL=solar-battery-card.js.map

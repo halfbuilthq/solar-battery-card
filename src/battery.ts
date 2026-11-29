@@ -1,3 +1,5 @@
+import type { HomeAssistant } from "./types";
+
 /** Unknown/out-of-range readings must not imply a healthy or empty battery. */
 export function batteryChargeLevel(soc: number | undefined, warning = 20, critical = 10): "normal" | "warning" | "critical" | undefined {
   if (soc === undefined || !Number.isFinite(soc) || soc < 0 || soc > 100) return undefined;
@@ -44,26 +46,43 @@ export function estimateBattery(
   return Number.isFinite(time.getTime()) ? { kind, time } : undefined;
 }
 
-/** Include a date outside today; compact captions omit the year unless it changes. */
+/** Respect HA's separate date, clock and timezone preferences, including browser defaults. */
 export function formatForecastTime(
   time: Date,
   locale?: string,
   now = new Date(),
   timeZone?: string,
-  compact = false
+  compact = false,
+  preferences?: HomeAssistant["locale"]
 ): string {
-  const day = new Intl.DateTimeFormat("en-CA", { timeZone, year: "numeric", month: "2-digit", day: "2-digit" });
-  const otherDay = day.format(time) !== day.format(now);
-  const year = new Intl.DateTimeFormat("en", { timeZone, year: "numeric" });
-  const otherYear = year.format(time) !== year.format(now);
-  return new Intl.DateTimeFormat(locale, {
-    timeZone,
-    hour: "numeric",
-    minute: "2-digit",
-    ...(otherDay ? {
-      year: !compact || otherYear ? "numeric" : undefined,
-      month: compact ? "2-digit" : "short",
-      day: compact ? "2-digit" : "numeric"
-    } as const : {})
+  const zone = preferences?.time_zone === "local" ? undefined : timeZone;
+  const dateLocale = preferences?.date_format === "system" ? undefined : locale;
+  const clockLocale = preferences?.time_format === "system" ? undefined : locale;
+  const hourCycle = preferences?.time_format === "24" ? "h23"
+    : preferences?.time_format === "12" ? "h12" : undefined;
+  const clock = new Intl.DateTimeFormat(clockLocale, {
+    timeZone: zone, hour: "numeric", minute: "2-digit", ...(hourCycle ? { hourCycle } : {})
   }).format(time);
+  const day = new Intl.DateTimeFormat("en-CA", { timeZone: zone, year: "numeric", month: "2-digit", day: "2-digit" });
+  if (day.format(time) === day.format(now)) return clock;
+  const year = new Intl.DateTimeFormat("en", { timeZone: zone, year: "numeric" });
+  const includeYear = !compact || year.format(time) !== year.format(now);
+  const order = preferences?.date_format;
+  const explicitOrder = order === "DMY" || order === "MDY" || order === "YMD";
+  const formatter = new Intl.DateTimeFormat(dateLocale, {
+    timeZone: zone,
+    ...(includeYear ? { year: "numeric" as const } : {}),
+    month: compact || explicitOrder ? "2-digit" : "short",
+    day: compact || explicitOrder ? "2-digit" : "numeric"
+  });
+  let date = formatter.format(time);
+  if (explicitOrder) {
+    const parts = formatter.formatToParts(time);
+    const values = Object.fromEntries(parts.map(part => [part.type, part.value]));
+    const separator = parts.find(part => part.type === "literal")?.value ?? "/";
+    const keys = order === "DMY" ? ["day", "month", "year"]
+      : order === "MDY" ? ["month", "day", "year"] : ["year", "month", "day"];
+    date = keys.filter(key => key !== "year" || includeYear).map(key => values[key]).join(separator);
+  }
+  return `${date}, ${clock}`;
 }

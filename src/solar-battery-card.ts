@@ -466,16 +466,20 @@ export class SolarBatteryCard extends LitElement {
       ? localize("battery.at_reserve", locale)
       : batteryForecast
         ? localize(batteryForecast.kind === "full" ? "battery.full_by" : "battery.reserve_by", locale, {
-            time: formatForecastTime(batteryForecast.time, locale, now, hass?.config?.time_zone)
+            time: formatForecastTime(batteryForecast.time, locale, now, hass?.config?.time_zone, false, hass?.locale)
           })
         : fullTime
-          ? localize("battery.full_by", locale, { time: timeFormatter.format(fullTime) })
+          ? localize("battery.full_by", locale, { time: formatForecastTime(fullTime, locale, now, hass?.config?.time_zone, false, hass?.locale) })
           : status === "charging" ? localize("battery.charging_now", locale) : statusLabel;
     const forecastLabel = batteryForecast && "time" in batteryForecast
       ? localize(batteryForecast.kind === "full" ? "battery.full_by" : "battery.reserve_by_short", locale, {
-          time: formatForecastTime(batteryForecast.time, locale, now, hass?.config?.time_zone, true)
+          time: formatForecastTime(batteryForecast.time, locale, now, hass?.config?.time_zone, true, hass?.locale)
         })
-      : forecastDescription;
+      : fullTime
+        ? localize("battery.full_by", locale, {
+            time: formatForecastTime(fullTime, locale, now, hass?.config?.time_zone, true, hass?.locale)
+          })
+        : forecastDescription;
     const chartPoints: HistoryPoint[] =
       this._history.length > 1
         ? this._history.map((point) => ({

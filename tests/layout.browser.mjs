@@ -273,8 +273,58 @@ try {
       }
     }
   }
+  const regionalPage = await browser.newPage({ locale: "en-AU", timezoneId: "Australia/Sydney" });
+  regionalPage.on("pageerror", error => errors.push(error.message));
+  try {
+    await regionalPage.clock.setFixedTime(new Date("2026-11-29T20:00:00Z"));
+    await regionalPage.goto(`http://127.0.0.1:${server.address().port}/`);
+    await regionalPage.waitForFunction(() => customElements.get("solar-battery-card"));
+    for (const dateFormat of ["system", "DMY", "MDY", "YMD", "language"]) {
+      for (const clockFormat of ["system", "12", "24"]) {
+        for (const model of ["total", "legacy"]) {
+          const result = await regionalPage.locator("solar-battery-card").evaluate(async (card, options) => {
+            const sensor = (state, unit) => ({ entity_id: "sensor.demo", state: String(state), attributes: { unit_of_measurement: unit } });
+            card.style.width = "320px";
+            card.setConfig({ type: "custom:solar-battery-card", battery_soc: "sensor.soc", solar_power: "sensor.solar",
+              home_power: "sensor.home", battery_power: "sensor.battery", grid_power: "sensor.grid",
+              battery_total_capacity: options.model === "total" ? 10 : undefined,
+              battery_capacity: options.model === "legacy" ? 10 : undefined });
+            card.hass = { locale: { language: "en", date_format: options.dateFormat, time_format: options.clockFormat, time_zone: "server" },
+              config: { time_zone: "Australia/Sydney" }, callApi: async () => [], states: {
+                "sensor.soc": sensor(50, "%"), "sensor.solar": sensor(1, "kW"), "sensor.home": sensor(1, "kW"),
+                "sensor.battery": sensor(0.1, "kW"), "sensor.grid": sensor(0, "kW") } };
+            await card.updateComplete;
+            const caption = card.shadowRoot.querySelector(".forecast");
+            return { caption: caption.textContent.trim(), title: caption.title, overflow: caption.scrollWidth > caption.clientWidth + 1 };
+          }, { dateFormat, clockFormat, model });
+          const date = dateFormat === "system" || dateFormat === "DMY" ? "02/12"
+            : dateFormat === "YMD" ? "2026/12/02" : "12/02";
+          if (dateFormat !== "language") {
+            assert(result.title.includes(dateFormat === "system" ? "2 Dec 2026" : date), `Regional tooltip ${dateFormat}: ${result.title}`);
+            assert(result.caption.includes(dateFormat === "YMD" ? "12/02" : date), `Regional caption ${dateFormat}: ${result.caption}`);
+          }
+          if (dateFormat === "language") {
+            assert(result.caption.includes("12/02"), "Language preference uses English date order rather than Australian browser order");
+          }
+          if (clockFormat === "system") assert(/9:00\s*am/i.test(result.caption), "System clock uses the browser's Australian clock format");
+          assert(result.title.includes("2026"), "Tooltip must retain the full date");
+          if (clockFormat === "24") assert(result.caption.includes("09:00"), "24-hour preference");
+          if (clockFormat === "12") assert(/9:00\s*am/i.test(result.caption), "12-hour preference");
+          assert.equal(result.overflow, false, "Regional caption must fit a narrow card");
+        }
+      }
+    }
+    // Browser-local and server-zone choices must also control the date boundary.
+    const localTime = await regionalPage.evaluate(async () => {
+      const card = document.querySelector("solar-battery-card");
+      card.hass = { ...card.hass, config: { time_zone: "UTC" }, locale: { language: "en", date_format: "DMY", time_format: "24", time_zone: "local" } };
+      await card.updateComplete;
+      return card.shadowRoot.querySelector(".forecast").textContent;
+    });
+    assert(localTime.includes("02/12, 09:00"), "Local timezone uses browser Sydney rather than UTC server");
+  } finally { await regionalPage.close(); }
   assert.deepEqual(errors, [], "Browser runtime errors");
-  console.log(`Passed ${appearanceCases} appearance combinations, ${visibilityCases} visibility/width/locale/chart combinations and ${cases} width/locale/unit combinations, four battery states, both charts, hidden chart, legacy estimate, year boundary and full-date tooltips.`);
+  console.log(`Passed 30 regional date/clock/battery-model combinations and local timezone selection, ${appearanceCases} appearance combinations, ${visibilityCases} visibility/width/locale/chart combinations and ${cases} width/locale/unit combinations, four battery states, both charts, hidden chart, legacy estimate, year boundary and full-date tooltips.`);
 } finally {
   await browser?.close();
   await new Promise((done) => server.close(done));

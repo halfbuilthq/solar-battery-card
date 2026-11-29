@@ -23,6 +23,8 @@ export interface HomeAssistant {
     language?: string;
     number_format?: string;
     time_format?: string;
+    date_format?: "language" | "system" | "DMY" | "MDY" | "YMD";
+    time_zone?: "local" | "server";
   };
   language?: string;
 }
